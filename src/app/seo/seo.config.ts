@@ -128,7 +128,7 @@ export const WORK_SEO: PageSeo = {
 export const PETERBOROUGH_SEO: PageSeo = {
   title: 'Madrasa in Peterborough | Markaz Deen-e-Islam, Burmer Road',
   description:
-    'Madrasa in Peterborough: daily evening Quran and Islamic studies classes for children by age at Markaz Deen-e-Islam, 103 Burmer Road PE1 3HT.',
+    'Find Quran classes for children at Markaz Deen-e-Islam, 103 Burmer Road, Peterborough PE1 3HT. See evening class times by age and apply online.',
   path: '/peterborough/',
   keywords:
     'madrasa in Peterborough, best madrasa Peterborough, Quran classes Peterborough, Markaz Deen-e-Islam, Nagina Social Welfare Peterborough, Madrasa Peterborough, Burmer Road, Mehfil-e-Naat Peterborough, Zikr and Fikr, sisters gathering Peterborough, learn Salah Peterborough, Islamic community Peterborough',
@@ -139,9 +139,9 @@ export const PETERBOROUGH_SEO: PageSeo = {
 };
 
 export const MANCHESTER_SEO: PageSeo = {
-  title: 'Quran Academy Manchester | Nagina Social Welfare UK',
+  title: 'Quran Academy Partington | Madrasa in Manchester',
   description:
-    'Quran Academy at Partington Community Centre, Manchester: weekday Madrasa class, address, admission, prayer times, events and how to contact us.',
+    'Quran classes for children at Partington Community Centre, Manchester M31 4FL. Our madrasa meets Monday to Friday, 5–6 pm. See class details and apply online.',
   path: '/manchester/',
   keywords:
     'Nagina Social Welfare Manchester, Quran Academy Partington, Madrasa Manchester, Islamic community Manchester, Partington',

@@ -38,7 +38,7 @@ export interface MarkazAbout {
 export const MARKAZ_ABOUT: Readonly<Record<string, MarkazAbout>> = {
   peterborough: {
     name: 'Markaz Deen-e-Islam',
-    lead: 'The head office of Nagina Social Welfare UK and home of our Peterborough Madrasa, on Burmer Road.',
+    lead: 'Our Peterborough madrasa holds evening Quran and Islamic studies classes for children at 103 Burmer Road, PE1 3HT. There are two classes for under-10s and one for ages 10 and up.',
     intro: [
       'Markaz Deen-e-Islam on Burmer Road is the head office of Nagina Social Welfare UK. It is home to our Peterborough Madrasa, to regular gatherings of remembrance and learning, and to the day-to-day work of the charity.',
       'Our work here is rooted in Ahl al-Sunnah wa’l-Jama‘ah belief, love of the Prophet Muhammad ﷺ and sincere worship, and is guided by the teaching of Munir-e-Islam رحمۃ اللہ علیہ: sweet manner, patience, knowledge and charity.',
@@ -168,7 +168,7 @@ export interface QuranAcademyAbout {
 export const QURAN_ACADEMY_ABOUT: Readonly<Record<string, QuranAcademyAbout>> = {
   manchester: {
     name: 'Quran Academy',
-    lead: 'Qur’an and Islamic learning at Partington Community Centre, and a link in the Nagina Social Welfare chain.',
+    lead: 'Children of all ages can learn Quran at Partington Community Centre, Manchester M31 4FL. Our madrasa class runs Monday to Friday, 5–6 pm.',
     intro: [
       'Quran Academy is the Nagina Social Welfare UK Madrasa at Partington Community Centre in Manchester. Classes run on weekday evenings, open to children of all ages.',
       'Everything we do here is part of something larger: the chain of Nagina Social Welfare, held together by our head office, Markaz Deen-e-Islam in Peterborough.',
