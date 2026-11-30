@@ -237,6 +237,11 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'zakat.reset': 'Clear figures',
   'zakat.payNote': 'Opens Donate with the Zakat fund and this amount.',
   'zakat.rulesTitle': 'How This Calculator Works',
+  'zakat.goldExampleTitle': 'Gold Zakat in Grams and Tola: A Worked Example',
+  'zakat.goldExampleInputs':
+    'For 10 tola of 24-carat gold, enter 10 and select tola, or enter 116.64 and select grams. These are two ways to enter the same gold, so use just one entry.',
+  'zakat.goldExampleResult':
+    'At an illustrative price of £80 per gram, 116.64 grams is worth £9,331.20. If this is your only zakatable asset, you have no deductible debts and your lunar year is complete, the calculator gives £233.28 at 2.5%. Use the current gold price for your own calculation.',
   'zakat.rule1': 'Rate is 2.5% (one-fortieth) on net zakatable wealth.',
   'zakat.rule2': 'Gold nisab is 7.5 tola (87.48 g). Silver nisab is 52.5 tola (612.36 g).',
   'zakat.rule3': 'If you have only gold, gold nisab is used. Cash, silver, stock or mixed wealth uses silver nisab.',
