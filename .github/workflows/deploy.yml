@@ -1,0 +1,41 @@
+# Builds the site and publishes it to the gh-pages branch (GitHub Pages) on
+# every push to main, the same as running `npm run deploy` by hand. The deploy
+# script keeps the previous build's hashed bundles so cached pages still load.
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One deploy at a time; a newer push waits rather than racing on gh-pages.
+concurrency:
+  group: deploy-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Git identity for the gh-pages commit
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Build and publish to gh-pages
+        run: npm run deploy -- --message "Deploy ${GITHUB_SHA::7}: $(git log -1 --pretty=%s)"
