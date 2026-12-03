@@ -11,7 +11,7 @@ export interface PrayerPlace extends CampusCoords {
 
 /**
  * Which madrasa's town prayer times and Qibla are shown for. Defaults to the
- * first campus the API lists; the visitor's choice is remembered on the device.
+ * Peterborough when available; the visitor's choice is remembered on the device.
  */
 @Injectable({ providedIn: 'root' })
 export class PrayerPlaceService {
@@ -21,7 +21,12 @@ export class PrayerPlaceService {
   readonly options = this.campusService.campuses;
   readonly campus = computed<Campus | null>(() => {
     const list = this.campusService.campuses();
-    return list.find((c) => c.id === this.chosenId()) ?? list[0] ?? null;
+    return (
+      list.find((c) => c.id === this.chosenId()) ??
+      list.find((c) => c.id === 'peterborough') ??
+      list[0] ??
+      null
+    );
   });
   readonly town = computed(() => {
     const campus = this.campus();

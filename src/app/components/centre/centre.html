@@ -164,7 +164,11 @@
           (click)="showPrayerTimesHere()"
           class="inline-flex min-h-11 items-center justify-center rounded-full border border-mist bg-white px-4 py-2.5 text-sm font-semibold text-forest shadow-soft"
         >
-          {{ i18n.t('centre.linkNamaz') }}
+          {{
+            town()
+              ? i18n.t('centre.linkNamazTown').replace('{town}', town())
+              : i18n.t('centre.linkNamaz')
+          }}
         </a>
         <a
           routerLink="/events"
