@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "4102ce5c92397577",
+    "hash": "10a5740b104f29b6",
     "lastmod": "2026-12-04"
   },
   "/about/": {
@@ -88,11 +88,11 @@
     "lastmod": "2026-12-04"
   },
   "/namaz/": {
-    "hash": "69f3b565ab715cd6",
+    "hash": "9724510c936df974",
     "lastmod": "2026-12-04"
   },
   "/zakat/": {
-    "hash": "258934ae8036d219",
+    "hash": "4a021da76bee26b9",
     "lastmod": "2026-12-04"
   },
   "/zakat/what-is-zakat/": {
@@ -192,19 +192,23 @@
     "lastmod": "2026-12-04"
   },
   "/darul-ifta/": {
-    "hash": "8d19e014d3b688df",
+    "hash": "d2456ac1a1cae34b",
     "lastmod": "2026-12-04"
   },
   "/darul-ifta/ask/": {
-    "hash": "d053a09f1ed56561",
+    "hash": "7db23673fdfe7021",
     "lastmod": "2026-12-04"
   },
   "/darul-ifta/track/": {
     "hash": "da39a3ee5e6b4b0d",
     "lastmod": "2026-12-04"
   },
+  "/darul-ifta/mufti-khalil-ahmad-yousafi/": {
+    "hash": "100020c44edd0c83",
+    "lastmod": "2026-12-04"
+  },
   "/ur/": {
-    "hash": "91943e41bea37f1d",
+    "hash": "405cc1cbdbc4692a",
     "lastmod": "2026-12-04"
   },
   "/ur/about/": {
@@ -224,7 +228,7 @@
     "lastmod": "2026-12-04"
   },
   "/ur/zakat/": {
-    "hash": "20aabd14e73abb50",
+    "hash": "668cd5e487840693",
     "lastmod": "2026-12-04"
   },
   "/ur/zakat/what-is-zakat/": {
@@ -272,7 +276,7 @@
     "lastmod": "2026-12-04"
   },
   "/ur/namaz/": {
-    "hash": "4d971c1c7856de63",
+    "hash": "d2dfe218969dfa89",
     "lastmod": "2026-12-04"
   },
   "/ur/duas/": {
@@ -296,11 +300,15 @@
     "lastmod": "2026-12-04"
   },
   "/ur/darul-ifta/": {
-    "hash": "c8fecac430db86f7",
+    "hash": "ae62c6622fa10a3e",
     "lastmod": "2026-12-04"
   },
   "/ur/darul-ifta/ask/": {
-    "hash": "6731cfda8be4b87d",
+    "hash": "669893bcdc963b19",
+    "lastmod": "2026-12-04"
+  },
+  "/ur/darul-ifta/mufti-khalil-ahmad-yousafi/": {
+    "hash": "9641c6a1f85b18b5",
     "lastmod": "2026-12-04"
   }
 }
