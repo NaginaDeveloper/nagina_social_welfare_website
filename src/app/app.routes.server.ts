@@ -34,6 +34,12 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'appeals/:id', renderMode: RenderMode.Client },
   { path: 'donate/thanks', renderMode: RenderMode.Client },
   { path: 'centre/:campusId', renderMode: RenderMode.Client },
+  // Darul Ifta: the landing and ask pages (and their /ur/ twins) are prerendered; the ask page
+  // is listed so it is not caught by ':reference'. Tracking reads ?ref= and this device's last
+  // question, and answers are published at any time, so those two render in the browser.
+  { path: 'darul-ifta/ask', renderMode: RenderMode.Prerender },
+  { path: 'darul-ifta/track', renderMode: RenderMode.Client },
+  { path: 'darul-ifta/:reference', renderMode: RenderMode.Client },
   {
     path: 'blog/:slug',
     renderMode: RenderMode.Prerender,

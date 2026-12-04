@@ -15,7 +15,7 @@ import { EventsService } from '../../services/events.service';
 import { MemberAuthService } from '../../services/member-auth.service';
 import { AssistantLauncherService } from '../../services/assistant-launcher.service';
 import { ORGANIZATION } from '../../config/organization.config';
-import { buildNavGroups, type NavGroup, type NavLink } from '../../config/navigation.config';
+import { DARUL_IFTA_LINK, buildNavGroups, type NavGroup, type NavLink } from '../../config/navigation.config';
 import { centrePath } from '../../config/centre-pages.config';
 import { LanguageService } from '../../i18n/language.service';
 import { withoutUrduPrefix } from '../../i18n/urdu-routes';
@@ -71,6 +71,10 @@ export class Header implements OnInit {
   );
 
   protected readonly groups = computed<readonly NavGroup[]>(() => buildNavGroups(this.centreLinks()));
+
+  /** Darul Ifta is a top-level link beside the menus; active on all of its pages. */
+  protected readonly iftaLink = DARUL_IFTA_LINK;
+  protected readonly iftaActive = computed(() => isIftaPath(this.currentPath()));
 
   ngOnInit(): void {
     void this.memberAuth.restoreSession();
@@ -255,6 +259,11 @@ export class Header implements OnInit {
     if (this.currentPath() === '/assistant') {
       return;
     }
+    // The floating assistant is not shown on the Darul Ifta pages; open its own page instead.
+    if (isIftaPath(this.currentPath())) {
+      void this.router.navigate(['/assistant']);
+      return;
+    }
     this.assistantLauncher.open();
   }
 
@@ -262,4 +271,8 @@ export class Header implements OnInit {
     const path = withoutUrduPrefix(url).split('?')[0].split('#')[0] || '/';
     this.currentPath.set(path === '' ? '/' : path);
   }
+}
+
+function isIftaPath(path: string): boolean {
+  return path === '/darul-ifta' || path.startsWith('/darul-ifta/');
 }

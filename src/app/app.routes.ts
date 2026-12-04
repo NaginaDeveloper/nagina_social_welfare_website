@@ -54,6 +54,10 @@ import {
   MEMBERSHIP_TRACK_SEO,
   MEMBERSHIP_LOGIN_SEO,
   MEMBERSHIP_HOME_SEO,
+  DARUL_IFTA_SEO,
+  DARUL_IFTA_ASK_SEO,
+  DARUL_IFTA_TRACK_SEO,
+  DARUL_IFTA_FATWA_SEO,
 } from './seo/seo.config';
 
 const siteRoutes: Routes = [
@@ -432,6 +436,34 @@ const siteRoutes: Routes = [
       import('./pages/safe-drop-off/safe-drop-off-page').then((m) => m.SafeDropOffPage),
     title: SAFE_DROP_OFF_SEO.title,
     data: { seo: SAFE_DROP_OFF_SEO },
+  },
+  {
+    path: 'darul-ifta',
+    loadComponent: () => import('./pages/darul-ifta/darul-ifta-page').then((m) => m.DarulIftaPage),
+    title: DARUL_IFTA_SEO.title,
+    data: { seo: DARUL_IFTA_SEO },
+  },
+  {
+    path: 'darul-ifta/ask',
+    loadComponent: () =>
+      import('./pages/darul-ifta-ask/darul-ifta-ask-page').then((m) => m.DarulIftaAskPage),
+    title: DARUL_IFTA_ASK_SEO.title,
+    data: { seo: DARUL_IFTA_ASK_SEO },
+  },
+  {
+    path: 'darul-ifta/track',
+    loadComponent: () =>
+      import('./pages/darul-ifta-track/darul-ifta-track-page').then((m) => m.DarulIftaTrackPage),
+    title: DARUL_IFTA_TRACK_SEO.title,
+    data: { seo: DARUL_IFTA_TRACK_SEO },
+  },
+  {
+    // One published fatwa, e.g. /darul-ifta/NSW-IFTA-0001/ (after the fixed ask/track paths).
+    path: 'darul-ifta/:reference',
+    loadComponent: () =>
+      import('./pages/darul-ifta-fatwa/darul-ifta-fatwa-page').then((m) => m.DarulIftaFatwaPage),
+    title: DARUL_IFTA_FATWA_SEO.title,
+    data: { seo: DARUL_IFTA_FATWA_SEO },
   },
   { path: '**', redirectTo: '' },
 ];

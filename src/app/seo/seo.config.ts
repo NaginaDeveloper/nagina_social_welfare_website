@@ -76,6 +76,8 @@ export const OG_CARD_SLUGS: readonly string[] = [
   'terms-and-conditions',
   'blog',
   'safeguarding',
+  'darul-ifta',
+  'darul-ifta-ask',
 ];
 // OG_CARD_SLUGS:end
 
@@ -644,6 +646,49 @@ export const DONATE_THANKS_SEO: PageSeo = {
   robots: 'noindex, follow',
 };
 
+export const DARUL_IFTA_SEO: PageSeo = {
+  title: 'Darul Ifta: Ask a Mufti Online | Nagina Social Welfare',
+  description:
+    'Ask Mufti Dr Khalil Ahmad Yousafi Sahib a question in English or Urdu (Hanafi, Ahl-e-Sunnat). Read published answers. Written fatwas take at least 24 hours.',
+  path: '/darul-ifta/',
+  keywords:
+    'Darul Ifta, ask a mufti online, fatwa UK, Hanafi fatwa, Ahl-e-Sunnat, Mufti Khalil Ahmad Yousafi, Islamic questions and answers, Markaz Deen-e-Islam',
+  type: 'website',
+  breadcrumb: 'Darul Ifta',
+  changefreq: 'weekly',
+  priority: 0.8,
+};
+
+export const DARUL_IFTA_ASK_SEO: PageSeo = {
+  title: 'Ask a Question | Darul Ifta | Nagina Social Welfare',
+  description:
+    'Send one question to Darul Ifta. Our office removes your name and contact details before Mufti Sahib answers. Written answers take at least 24 hours.',
+  path: '/darul-ifta/ask/',
+  keywords: 'ask a mufti, send a fatwa question, Darul Ifta form, Islamic question UK',
+  type: 'website',
+  breadcrumb: 'Ask a question',
+  changefreq: 'monthly',
+  priority: 0.7,
+};
+
+export const DARUL_IFTA_TRACK_SEO: PageSeo = {
+  title: 'Track Your Question | Darul Ifta | Nagina Social Welfare',
+  description: 'Check the status of a question sent to Darul Ifta, using your reference number and your email or WhatsApp number.',
+  path: '/darul-ifta/track/',
+  type: 'website',
+  robots: 'noindex, follow',
+};
+
+/** Route default for `/darul-ifta/:reference`; the page replaces it once the answer loads. */
+export const DARUL_IFTA_FATWA_SEO: PageSeo = {
+  title: 'Fatwa | Darul Ifta | Nagina Social Welfare',
+  description: 'A question and its written answer from Darul Ifta, Nagina Social Welfare UK, published without any name or contact details.',
+  path: '/darul-ifta/',
+  type: 'article',
+  breadcrumb: 'Fatwa',
+  robots: 'noindex, follow',
+};
+
 /**
  * Single source for static HTML shells and sitemap generation.
  * Include every public route that should get a crawlable shell.
@@ -805,4 +850,7 @@ export const PUBLIC_SEO_PAGES: readonly PageSeo[] = [
   BLOG_SEO,
   SAFEGUARDING_SEO,
   SAFE_DROP_OFF_SEO,
+  DARUL_IFTA_SEO,
+  DARUL_IFTA_ASK_SEO,
+  DARUL_IFTA_TRACK_SEO,
 ];

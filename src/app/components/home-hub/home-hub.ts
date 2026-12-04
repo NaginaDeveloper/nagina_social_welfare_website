@@ -107,6 +107,16 @@ export class HomeHub implements OnInit {
       keywords: ['assistant', 'ask', 'help', 'ai'],
     },
     {
+      id: 'darul-ifta',
+      icon: 'fatwa',
+      labelKey: 'nav.darulIfta',
+      hintKey: 'nav.darulIftaHint',
+      path: '/darul-ifta',
+      tone: 'featured',
+      groupKey: 'hub.group.beliefs',
+      keywords: ['darul ifta', 'ifta', 'fatwa', 'mufti', 'masail', 'masala', 'ruling', 'question', 'ask'],
+    },
+    {
       id: 'salah',
       icon: 'mosque',
       labelKey: 'nav.namazTimes',
@@ -358,8 +368,11 @@ export class HomeHub implements OnInit {
 
   /** What people come for most, as large cards first. */
   private static readonly TOP_IDS = ['salah', 'donate', 'apply', 'sermons'] as const;
-  /** Next most used, as smaller cards; everything else is behind "Show all". */
-  private static readonly POPULAR_IDS = ['quran', 'assistant', 'quiz', 'zakat', 'halal', 'events', 'membership', 'sign-in'] as const;
+  /**
+   * Next most used, as smaller cards; everything else is behind "Show all". Kept to 8 so the
+   * 4-column grid has no lone card (Sign In moved behind "Show all"; it is also in the header).
+   */
+  private static readonly POPULAR_IDS = ['darul-ifta', 'quran', 'assistant', 'quiz', 'zakat', 'halal', 'events', 'membership'] as const;
 
   private byIds(ids: readonly string[]): HubTile[] {
     return ids.map((id) => this.tiles.find((t) => t.id === id)).filter((t): t is HubTile => !!t);

@@ -33,4 +33,5 @@ export const NEXT_STEPS: Readonly<Record<string, readonly string[]>> = {
   '/privacy': ['/safeguarding', '/contact', '/about', '/donate', '/membership'],
   '/safe-drop-off': ['/madrasa', '/apply', '/safeguarding', '/namaz', '/contact'],
   '/safeguarding': ['/safe-drop-off', '/contact', '/privacy', '/madrasa', '/about'],
+  '/darul-ifta': ['/basic-beliefs', '/namaz', '/zakat/rules', '/quran', '/hadith', '/contact'],
 };
