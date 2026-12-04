@@ -10,6 +10,7 @@ import {
   iftaCategoryKey,
   normaliseIftaReference,
   type PublicFatwa,
+  iftaAnsweredByName,
 } from '../../models/darul-ifta';
 import { DARUL_IFTA_FATWA_SEO } from '../../seo/seo.config';
 import { SeoService } from '../../seo/seo.service';
@@ -72,7 +73,7 @@ type LoadState = 'loading' | 'ready' | 'missing' | 'error';
                     <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-600">{{ i18n.t('ifta.answer') }}</h2>
                     <app-ifta-text class="mt-3" [text]="f.answer" />
                     <p class="mt-5 border-t border-mist pt-4 text-sm font-semibold text-forest">
-                      {{ i18n.t('ifta.answeredByPrefix') }} {{ f.answeredBy || defaultMufti }}
+                      {{ i18n.t('ifta.answeredByPrefix') }} {{ answeredByName(f.answeredBy) }}
                     </p>
                   </div>
 
@@ -129,7 +130,9 @@ export class DarulIftaFatwaPage {
   private readonly seo = inject(SeoService);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  protected readonly defaultMufti = 'Mufti Dr Khalil Ahmad Yousafi';
+  protected answeredByName(answeredBy: string | null | undefined): string {
+    return iftaAnsweredByName(answeredBy, this.i18n.isUr() ? 'ur' : 'en');
+  }
 
   private readonly reference = toSignal(
     this.route.paramMap.pipe(map((p) => normaliseIftaReference(p.get('reference') ?? ''))),
@@ -215,7 +218,7 @@ export class DarulIftaFatwaPage {
       breadcrumb: fatwa.reference,
       publishedTime: fatwa.publishedAt || undefined,
       modifiedTime: fatwa.answeredAt || undefined,
-      authorName: fatwa.answeredBy || this.defaultMufti,
+      authorName: iftaAnsweredByName(fatwa.answeredBy, 'en'),
       robots: 'index, follow, max-image-preview:large',
     });
   }

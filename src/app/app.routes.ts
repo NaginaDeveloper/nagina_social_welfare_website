@@ -58,6 +58,7 @@ import {
   DARUL_IFTA_ASK_SEO,
   DARUL_IFTA_TRACK_SEO,
   DARUL_IFTA_FATWA_SEO,
+  DARUL_IFTA_MUFTI_SEO,
 } from './seo/seo.config';
 
 const siteRoutes: Routes = [
@@ -458,7 +459,14 @@ const siteRoutes: Routes = [
     data: { seo: DARUL_IFTA_TRACK_SEO },
   },
   {
-    // One published fatwa, e.g. /darul-ifta/NSW-IFTA-0001/ (after the fixed ask/track paths).
+    path: 'darul-ifta/mufti-khalil-ahmad-yousafi',
+    loadComponent: () =>
+      import('./pages/darul-ifta-mufti/darul-ifta-mufti-page').then((m) => m.DarulIftaMuftiPage),
+    title: DARUL_IFTA_MUFTI_SEO.title,
+    data: { seo: DARUL_IFTA_MUFTI_SEO },
+  },
+  {
+    // One published fatwa, e.g. /darul-ifta/NSW-IFTA-0001/ (after the fixed ask/track/profile paths).
     path: 'darul-ifta/:reference',
     loadComponent: () =>
       import('./pages/darul-ifta-fatwa/darul-ifta-fatwa-page').then((m) => m.DarulIftaFatwaPage),

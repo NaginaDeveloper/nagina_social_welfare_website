@@ -24,6 +24,23 @@ export type IftaLanguage = 'ur' | 'en';
 
 export type IftaStatus = 'received' | 'with_mufti' | 'answered' | 'closed';
 
+/** Mufti Sahib's profile page. */
+export const IFTA_MUFTI_PATH = '/darul-ifta/mufti-khalil-ahmad-yousafi';
+export const IFTA_MUFTI_NAME_EN = 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib';
+export const IFTA_MUFTI_NAME_UR = 'حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی';
+
+/**
+ * "Answered by" name: Mufti Sahib's full respectful name in the page language,
+ * unless the office recorded someone else.
+ */
+export function iftaAnsweredByName(answeredBy: string | null | undefined, lang: 'en' | 'ur' = 'en'): string {
+  const name = (answeredBy ?? '').trim();
+  if (!name || /khalil\s+ahmad\s+yous[au]fi/i.test(name)) {
+    return lang === 'ur' ? IFTA_MUFTI_NAME_UR : IFTA_MUFTI_NAME_EN;
+  }
+  return name;
+}
+
 export const IFTA_QUESTION_MIN = 30;
 export const IFTA_QUESTION_MAX = 3000;
 export const IFTA_NAME_MIN = 2;

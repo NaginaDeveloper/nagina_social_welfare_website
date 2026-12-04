@@ -4,6 +4,7 @@ import { whatsappHref } from '../../config/organization.config';
 import { LanguageService } from '../../i18n/language.service';
 import {
   IFTA_CATEGORIES,
+  IFTA_MUFTI_PATH,
   fatwaHeading,
   fatwaMatches,
   formatIftaDate,
@@ -42,10 +43,15 @@ import { PageShell } from '../page-shell';
                 }
               </h1>
               <p class="page-lead mx-auto">{{ i18n.t('ifta.lead') }}</p>
-              <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-4 py-2 text-sm font-semibold text-forest shadow-soft">
+              <a
+                [routerLink]="muftiPath"
+                class="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-4 py-2 text-sm font-semibold text-forest shadow-soft transition-colors hover:border-gold/60 hover:text-gold-700"
+                data-testid="ifta-mufti-badge"
+              >
                 <app-icon name="fatwa" size="h-4 w-4 text-gold-600" />
                 {{ i18n.t('ifta.answeredBy') }}
-              </p>
+                <app-icon name="arrow" size="h-3.5 w-3.5 text-gold-600 rtl:-scale-x-100" />
+              </a>
               <div class="mt-8 flex flex-wrap justify-center gap-3">
                 <a routerLink="/darul-ifta/ask" class="btn btn-primary btn-lg" data-testid="ifta-ask-cta">
                   {{ i18n.t('ifta.askCta') }}
@@ -80,6 +86,20 @@ import { PageShell } from '../page-shell';
                   </li>
                 }
               </ol>
+              <a
+                [routerLink]="muftiPath"
+                class="mt-6 flex items-center gap-4 rounded-3xl border border-gold/30 bg-cream p-5 transition-colors hover:border-gold/60"
+                data-testid="ifta-mufti-card"
+              >
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-white text-gold-600" aria-hidden="true">
+                  <app-icon name="fatwa" size="h-6 w-6" [strokeWidth]="1.5" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-xs font-semibold uppercase tracking-wide text-gold-700">{{ i18n.t('ifta.mufti.cardTitle') }}</span>
+                  <span class="mt-0.5 block font-semibold text-forest">{{ i18n.t('ifta.mufti.fullName') }}</span>
+                </span>
+                <app-icon name="arrow" size="ms-auto h-4 w-4 shrink-0 text-gold-600 rtl:-scale-x-100" />
+              </a>
             </div>
             <div class="card-dark">
               <div class="geo-pattern-dense absolute inset-0 opacity-50" aria-hidden="true"></div>
@@ -207,6 +227,7 @@ import { PageShell } from '../page-shell';
   `,
 })
 export class DarulIftaPage {
+  protected readonly muftiPath = IFTA_MUFTI_PATH;
   protected readonly i18n = inject(LanguageService);
   private readonly api = inject(DarulIftaService);
 

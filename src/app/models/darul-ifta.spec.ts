@@ -3,9 +3,12 @@ import { TRANSLATIONS_EN } from '../i18n/translations';
 import { TRANSLATIONS_UR } from '../i18n/translations.ur';
 import {
   IFTA_CATEGORIES,
+  IFTA_MUFTI_NAME_EN,
+  IFTA_MUFTI_NAME_UR,
   fatwaHeading,
   fatwaMatches,
   formatIftaDate,
+  iftaAnsweredByName,
   iftaCategoryKey,
   iftaParagraphs,
   iftaStepIndex,
@@ -39,6 +42,32 @@ describe('Darul Ifta model', () => {
       if (!key.startsWith('ifta.') || !text.includes('24 hours')) continue;
       expect(text, key).toContain('at least 24 hours');
     }
+  });
+
+  it('always speaks of Mufti Sahib respectfully', () => {
+    const iftaEntries = (table: Record<string, string>) =>
+      Object.entries(table).filter(([k]) => k.startsWith('ifta.') || k.startsWith('nav.darulIfta'));
+    for (const [key, text] of iftaEntries(TRANSLATIONS_EN)) {
+      expect(text, key).not.toMatch(/\bthe mufti\b/i);
+      // "Mufti" is always "Mufti Sahib" or his full name; "a mufti" only describes what the assistant is not.
+      for (const m of text.matchAll(/\bMufti\b(?! Sahib| Dr Khalil)/g)) {
+        expect(text.slice(Math.max(0, (m.index ?? 0) - 6), (m.index ?? 0) + 5), key).toMatch(/not a mufti/i);
+      }
+    }
+    for (const [key, text] of iftaEntries(TRANSLATIONS_UR)) {
+      for (const m of text.matchAll(/مفتی(?! صاحب| ڈاکٹر)/g)) {
+        expect(text.slice(m.index ?? 0, (m.index ?? 0) + 9), key).toBe('مفتی نہیں');
+      }
+    }
+  });
+
+  it('shows Mufti Sahib\'s full respectful name as "answered by", in the page language', () => {
+    expect(iftaAnsweredByName(null)).toBe(IFTA_MUFTI_NAME_EN);
+    expect(iftaAnsweredByName('Mufti Dr Khalil Ahmad Yousafi', 'ur')).toBe(IFTA_MUFTI_NAME_UR);
+    expect(iftaAnsweredByName('Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib')).toBe(IFTA_MUFTI_NAME_EN);
+    expect(iftaAnsweredByName('Mufti Abdul Rahman Sahib', 'ur')).toBe('Mufti Abdul Rahman Sahib');
+    expect(IFTA_MUFTI_NAME_EN).toBe(TRANSLATIONS_EN['ifta.mufti.fullName']);
+    expect(IFTA_MUFTI_NAME_UR).toBe(TRANSLATIONS_UR['ifta.mufti.fullName']);
   });
 
   it('normalises and recognises references', () => {
