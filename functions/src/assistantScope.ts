@@ -4,7 +4,7 @@ import {
   type StoredAssistantChunk,
 } from './assistantShared';
 
-export type QuestionScope = 'islamic' | 'site_help' | 'personal_fatwa' | 'off_topic';
+export type QuestionScope = 'islamic' | 'site_help' | 'personal_fatwa' | 'darul_ifta' | 'off_topic';
 
 /** Where personal fatwa questions go: Mufti Sahib answers them there (the assistant is not a mufti). */
 export const DARUL_IFTA_URL = 'https://www.naginasocialwelfare.co.uk/darul-ifta';
@@ -14,6 +14,14 @@ const SITE_HELP =
 const SITE_HELP_UR =
   /رابط|عط|عطی|نماز|قبل|کتاب|لائب|بیان|ایونٹ|ایپ|مدد|رابطہ|پتہ|فون|ای میل|ویب|سائٹ|عطیہ|داخلہ|درخواست|مدرسہ|فارم|تعارف|ڈیتھ کمیٹی|جنازہ|جنازے|کفن|مانچسٹر|پیٹربرو/;
 
+/** Questions about the Darul Ifta itself or Mufti Sahib (who answers, how to ask), not a personal case. */
+const DARUL_IFTA_INFO = /\b(dar[\s-]?ul[\s-]?ifta|mufti\s+sahib|mufti\s+(?:dr\.?\s+)?khalil|khalil\s+ahmad)\b/i;
+const DARUL_IFTA_INFO_UR = /دار\s?الافتاء|مفتی\s?صاحب|خلیل\s?احمد/;
+const PERSONAL_CASE =
+  /\b(in my case|my wife|my husband|my marriage|should i divorce|can i skip|is it halal for me|ruling for me|personal ruling)\b/i;
+const PERSONAL_CASE_UR = /میرا نکاح|میری بیوی|میرے شوہر|طلاق|میرے معامل|میرے کیس|میرے لیے|میرے لئے/;
+const DARUL_IFTA_URL_UR = 'https://www.naginasocialwelfare.co.uk/ur/darul-ifta';
+const OFFICE_WHATSAPP = 'https://wa.me/447831684738';
 const PERSONAL_FATWA =
   /\b(fatwa|mufti|ruling for me|in my case|my wife|my husband|my marriage|should i divorce|can i skip|is it halal for me|personal ruling|legal advice|medical advice)\b/i;
 const PERSONAL_FATWA_UR =
@@ -44,6 +52,10 @@ export function classifyQuestion(query: string): QuestionScope {
     return 'off_topic';
   }
 
+  const personalCase = PERSONAL_CASE.test(text) || PERSONAL_CASE_UR.test(text);
+  if (!personalCase && (DARUL_IFTA_INFO.test(text) || DARUL_IFTA_INFO_UR.test(text))) {
+    return 'darul_ifta';
+  }
   if (PERSONAL_FATWA.test(text) || PERSONAL_FATWA_UR.test(text)) {
     return 'personal_fatwa';
   }
@@ -162,6 +174,33 @@ export function gentleScopeReply(scope: QuestionScope, query: string): string | 
     return language === 'ur'
       ? `جزاک اللہ! میں Nagina Assistant ہوں اور نرمی سے اسلامی رہنمائی (اہلِ سنت والجماعت کے مطابق) اور Nagina Social Welfare کی ویب سائٹ سے متعلق معلومات میں مدد کر سکتا ہوں — جیسے عقائد، رہنمائی، عطیات، رابطہ اور نماز کے اوقات۔\n\nاگر آپ کو کتابوں یا Seedha Rasta library سے متعلق سوال ہو تو براہِ کرم واضح طور پر پوچھیں۔ ذاتی شرعی مسئلے کے لیے ہمارے دارالافتاء میں مفتی صاحب سے سوال پوچھیں: ${DARUL_IFTA_URL}`
       : `JazakAllah. I am here gently to help with Islamic guidance from our published Ahl al-Sunnah wa’l-Jama‘ah creed and guidance pages, and with Nagina Social Welfare website information such as donations, contact, and namaz times.\n\nIf your question is about the Seedha Rasta book library specifically, please ask about books directly. For a personal religious ruling, please ask Mufti Sahib on our Darul Ifta page: ${DARUL_IFTA_URL} — I am not a mufti.`;
+  }
+
+  if (scope === 'darul_ifta') {
+    // A fixed reply, so facts about Mufti Sahib and the process are always exact.
+    return language === 'ur'
+      ? [
+          'ہمارا دارالافتاء ایک آن لائن فتویٰ سروس ہے۔ سوالات کے جوابات حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی اہلِ سنت کے حنفی مسلک کی روشنی میں عطا فرماتے ہیں۔ مفتی صاحب منیرِ اسلام علامہ منیر احمد یوسفی رحمۃ اللہ علیہ کے صاحبزادے ہیں۔',
+          '',
+          'سوال کیسے بھیجیں:',
+          `• فارم کے ذریعے: ${DARUL_IFTA_URL_UR}/ask/ (ایک فارم میں ایک سوال، مکمل تفصیل کے ساتھ)، یا واٹس ایپ پر ہمارے دفتر کو: ${OFFICE_WHATSAPP}`,
+          '• سوال پہلے ہمارے دفتر آتا ہے؛ مفتی صاحب کی خدمت میں پیش کرنے سے پہلے آپ کا نام اور رابطے کی تفصیلات ہٹا دی جاتی ہیں۔',
+          `• تحریری فتویٰ میں کم از کم 24 گھنٹے لگتے ہیں۔ آپ کو ایک حوالہ نمبر ملتا ہے جس سے آپ صورتحال دیکھ سکتے ہیں: ${DARUL_IFTA_URL}/track/`,
+          '• سوال اور جواب صرف آپ کی اجازت سے شائع ہوتے ہیں، اور آپ کا نام کبھی شائع نہیں ہوتا۔',
+          '',
+          `مفتی صاحب کا تعارف: ${DARUL_IFTA_URL_UR}/mufti-khalil-ahmad-yousafi/`,
+        ].join('\n')
+      : [
+          'Our Darul Ifta is an online fatwa service. Questions are answered by Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib, in the light of the Hanafi school of the Ahl-e-Sunnat. Mufti Sahib is the son of Munir-e-Islam, Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ.',
+          '',
+          'How to ask:',
+          `• Use the form: ${DARUL_IFTA_URL}/ask/ (one question per form, with full details), or send it to our office on WhatsApp: ${OFFICE_WHATSAPP}`,
+          '• Your question comes to our office first; your name and contact details are removed before it is presented to Mufti Sahib.',
+          `• A written fatwa takes at least 24 hours. You receive a reference number to track it: ${DARUL_IFTA_URL}/track/`,
+          '• The question and answer are published only if you agree, and your name is never published.',
+          '',
+          `About Mufti Sahib: ${DARUL_IFTA_URL}/mufti-khalil-ahmad-yousafi/`,
+        ].join('\n');
   }
 
   if (scope === 'personal_fatwa') {

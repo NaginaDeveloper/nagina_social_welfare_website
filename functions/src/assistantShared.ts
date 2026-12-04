@@ -218,7 +218,8 @@ export function buildFallbackAnswer(
   return `Based on our published content:\n\n${excerpt}\n\nYou can read more on ${top.path}.`;
 }
 
-type AnswerScope = 'islamic' | 'site_help' | 'personal_fatwa' | 'off_topic';
+// 'darul_ifta' always gets its fixed reply first and never reaches the model; it is listed so the types line up.
+type AnswerScope = 'islamic' | 'site_help' | 'personal_fatwa' | 'darul_ifta' | 'off_topic';
 
 async function callGeminiGeneration(
   apiKey: string,
