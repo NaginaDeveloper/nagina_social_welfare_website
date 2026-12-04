@@ -345,9 +345,23 @@ async function buildCuratedChunks() {
     {
       title: 'Assistant scope and disclaimer',
       path: '/assistant',
-      text: 'Nagina Assistant gently helps with published Ahl al-Sunnah wa’l-Jama‘ah creed pages, guidance, books, donations, and site information in English and Urdu. It is not a mufti and should not be used for binding rulings or personal legal, medical, or marital decisions.',
+      text: 'Nagina Assistant gently helps with published Ahl al-Sunnah wa’l-Jama‘ah creed pages, guidance, books, donations, and site information in English and Urdu. It is not a mufti, never writes fatwas, and should not be used for binding rulings or personal legal, medical, or marital decisions. For a personal ruling, ask Mufti Sahib through the Darul Ifta at https://www.naginasocialwelfare.co.uk/darul-ifta/.',
       tags: ['assistant', 'disclaimer', 'maslak'],
       maslak: 'site',
+    },
+    {
+      title: 'Darul Ifta: ask Mufti Sahib a question',
+      path: '/darul-ifta',
+      text:
+        'Nagina Social Welfare UK has a Darul Ifta (online fatwa service) at https://www.naginasocialwelfare.co.uk/darul-ifta/. Anyone can ask a question about faith or daily life, in English or Urdu, and receive a written answer according to the Hanafi school of the Ahl-e-Sunnat from Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib. Ask with the form at https://www.naginasocialwelfare.co.uk/darul-ifta/ask/ or send the question to the office on WhatsApp (+44 7831 684738, https://wa.me/447831684738). Send one question at a time, with full details. Every question comes first to the Nagina office at Markaz Deen-e-Islam, Peterborough, which removes the asker’s name and contact details and respectfully presents the question to Mufti Sahib. A written fatwa takes at least 24 hours; some questions need longer. The answer is sent by email or WhatsApp. Each question gets a reference number such as NSW-IFTA-0001 and can be tracked at https://www.naginasocialwelfare.co.uk/darul-ifta/track/ with the email or WhatsApp number used when asking. A question and its answer are published on the Darul Ifta page only if the asker agrees, always without names or contact details; private family matters such as divorce are never published. Every answer is written by Mufti Sahib himself: this assistant is not a mufti and never writes fatwas. دارالافتاء: حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی سے اردو یا انگریزی میں سوال پوچھیں؛ سوال پہلے نگینہ کے دفتر آتا ہے اور تحریری فتویٰ میں کم از کم 24 گھنٹے لگتے ہیں۔',
+      tags: ['darul ifta', 'fatwa', 'mufti', 'ask a question', 'دارالافتاء', 'فتویٰ'],
+    },
+    {
+      title: 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib',
+      path: '/darul-ifta/mufti-khalil-ahmad-yousafi',
+      text:
+        'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib (حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی), may Allah preserve him, is the son (Sahibzada) of Munir-e-Islam, Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ. He kindly answers the questions sent to the Nagina Social Welfare Darul Ifta, in the light of the Hanafi school of the Ahl-e-Sunnat wa al-Jama‘at, and writes every answer himself. Mufti Sahib lives in Pakistan; the Nagina office in Peterborough respectfully presents each question to him without the asker’s name or contact details. Always speak of him respectfully as Mufti Sahib or by his full name. Profile: https://www.naginasocialwelfare.co.uk/darul-ifta/mufti-khalil-ahmad-yousafi/ — مفتی صاحب منیرِ اسلام علامہ منیر احمد یوسفی رحمۃ اللہ علیہ کے صاحبزادے ہیں اور دارالافتاء کے سوالات کے جوابات عطا فرماتے ہیں۔',
+      tags: ['mufti sahib', 'darul ifta', 'munir-e-islam', 'مفتی صاحب'],
     },
   ];
   faq.push(...(await buildCampusFaq()));
@@ -560,6 +574,12 @@ async function main() {
     JSON.stringify({ version, count: chunks.length, chunks }, null, 2),
     'utf8',
   );
+
+  if (process.argv.includes('--preview-only')) {
+    // Writes the preview file only; the live knowledge (assistant_chunks) is untouched.
+    console.log(`Preview written: ${chunks.length} chunks (version ${version}). Not synced.`);
+    return;
+  }
 
   const token = process.env.ASSISTANT_SYNC_TOKEN || readSecret('ASSISTANT_SYNC_TOKEN');
   if (!token) {

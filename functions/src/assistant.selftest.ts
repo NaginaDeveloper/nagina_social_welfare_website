@@ -8,7 +8,13 @@ import {
   type RankedAssistantChunk,
 } from './assistantRetrieval';
 import type { StoredAssistantChunk } from './assistantShared';
-import { DARUL_IFTA_URL, classifyQuestion, gentleScopeReply } from './assistantScope';
+import {
+  DARUL_IFTA_URL,
+  classifyQuestion,
+  generalGuidanceDisclaimer,
+  gentleScopeReply,
+  standardDisclaimer,
+} from './assistantScope';
 
 assert.equal(classifyQuestion('How do I help with funeral costs in Manchester?'), 'site_help');
 assert.equal(classifyQuestion('ڈیتھ کمیٹی کیا ہے؟'), 'site_help');
@@ -148,5 +154,13 @@ assert.equal(
   }),
   'deen_learn',
 );
+
+// Every "not a mufti" disclaimer sends personal rulings to Mufti Sahib on the Darul Ifta page.
+for (const q of ['What is wudu?', 'وضو کیا ہے؟']) {
+  for (const text of [standardDisclaimer(q), generalGuidanceDisclaimer(q), gentleScopeReply('off_topic', q) ?? '']) {
+    assert.ok(text.includes(DARUL_IFTA_URL), `disclaimer links Darul Ifta: ${text.slice(0, 60)}`);
+    assert.ok(!/Markaz/.test(text), 'disclaimer no longer says contact Markaz for rulings');
+  }
+}
 
 console.log('assistant.selftest: all passed');
