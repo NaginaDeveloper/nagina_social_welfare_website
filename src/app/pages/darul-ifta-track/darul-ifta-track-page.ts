@@ -13,6 +13,7 @@ import {
   looksLikeIftaReference,
   normaliseIftaReference,
   type IftaQuestionStatus,
+  iftaAnsweredByName,
 } from '../../models/darul-ifta';
 import { DarulIftaService, iftaErrorMessage } from '../../services/darul-ifta.service';
 import { IftaDisclaimer } from '../../components/darul-ifta/ifta-disclaimer';
@@ -144,7 +145,7 @@ import { PageShell } from '../page-shell';
                     <p class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600">{{ i18n.t('ifta.answer') }}</p>
                     <app-ifta-text class="mt-2" [text]="q.answer" />
                     <p class="mt-4 border-t border-mist pt-3 text-sm font-semibold text-forest">
-                      {{ i18n.t('ifta.answeredByPrefix') }} {{ q.answeredBy || defaultMufti }}
+                      {{ i18n.t('ifta.answeredByPrefix') }} {{ answeredByName(q.answeredBy) }}
                     </p>
                   </div>
                   @if (q.published) {
@@ -179,7 +180,9 @@ export class DarulIftaTrackPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
 
   protected readonly steps = IFTA_STATUS_STEPS;
-  protected readonly defaultMufti = 'Mufti Dr Khalil Ahmad Yousafi';
+  protected answeredByName(answeredBy: string | null | undefined): string {
+    return iftaAnsweredByName(answeredBy, this.i18n.isUr() ? 'ur' : 'en');
+  }
 
   protected readonly reference = signal('');
   protected readonly contact = signal('');

@@ -1713,7 +1713,7 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.title': 'Darul Ifta',
   'ifta.lead':
     'Ask a question about your faith or daily life, in English or Urdu, and receive a written answer according to the Hanafi school of the Ahl-e-Sunnat.',
-  'ifta.answeredBy': 'Answers by Mufti Dr Khalil Ahmad Yousafi Sahib',
+  'ifta.answeredBy': 'Answers by Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib',
   'ifta.askCta': 'Ask a question',
   'ifta.whatsappCta': 'Ask on WhatsApp',
   'ifta.trackCta': 'Track your question',
@@ -1721,15 +1721,15 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.whatsappNote': 'On WhatsApp too, please send one question at a time, with full details. The same rules apply.',
   'ifta.how.title': 'How it works',
   'ifta.how.lead':
-    'Every answer is written by Mufti Sahib himself. Our website assistant is not a mufti and does not answer these questions.',
+    'Every answer is written by Mufti Sahib himself. Our website assistant is not a mufti and never answers these questions.',
   'ifta.how.step1Title': 'You ask',
   'ifta.how.step1Text': 'Send your question with the form on this website, or on WhatsApp.',
   'ifta.how.step2Title': 'Our office receives it',
   'ifta.how.step2Text':
     'It comes first to the Nagina office at Markaz Deen-e-Islam, Peterborough. The office removes your name and contact details.',
-  'ifta.how.step3Title': 'Mufti Sahib answers',
+  'ifta.how.step3Title': 'Mufti Sahib writes the answer',
   'ifta.how.step3Text':
-    'The office sends the question to Mufti Dr Khalil Ahmad Yousafi Sahib, who writes the answer.',
+    'The office respectfully presents the question to Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib, who kindly writes the answer.',
   'ifta.how.step4Title': 'You receive the answer',
   'ifta.how.step4Text':
     'We send the written answer to you by email or WhatsApp. If you agreed, the question and answer are also published here, without your name or contact details.',
@@ -1738,7 +1738,7 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.rules.details': 'Please give full details, so that the answer fits your situation.',
   'ifta.rules.time': 'A written fatwa takes at least 24 hours. Some questions need longer.',
   'ifta.rules.duplicate': 'Please do not send the same question twice. You can track it instead.',
-  'ifta.rules.privacy': 'Your name and contact details are never published and are never sent to the Mufti.',
+  'ifta.rules.privacy': 'Your name and contact details are never published, and they are not passed to Mufti Sahib.',
   'ifta.rules.publish': 'Your question and its answer are published only if you agree.',
   'ifta.rules.family': 'Private family matters, such as divorce, are never published.',
   'ifta.list.title': 'Published answers',
@@ -1779,9 +1779,9 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.ask.eyebrow': 'Darul Ifta',
   'ifta.ask.title': 'Ask a question',
   'ifta.ask.lead':
-    'Your question comes to our office first. We remove your name and contact details before it goes to Mufti Dr Khalil Ahmad Yousafi Sahib, and we send his written answer to you.',
+    'Your question comes to our office first. We remove your name and contact details before presenting it to Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib, and we send Mufti Sahib’s written answer to you.',
   'ifta.ask.aboutYou': 'About you',
-  'ifta.ask.aboutYouHint': 'Only our office sees these details. They are never published or sent to the Mufti.',
+  'ifta.ask.aboutYouHint': 'Only our office sees these details. They are never published, and they are not passed to Mufti Sahib.',
   'ifta.ask.name': 'Your name',
   'ifta.ask.email': 'Email',
   'ifta.ask.whatsapp': 'WhatsApp number',
@@ -1803,7 +1803,7 @@ export const TRANSLATIONS_EN: Record<string, string> = {
     'I agree that my question and the answer may be published on this website without my name or contact details.',
   'ifta.ask.publishHint': 'Optional. Private family matters, such as divorce, are never published.',
   'ifta.ask.privacyConsent':
-    'I agree that Nagina Social Welfare may store my question and contact details to answer it, and share the question — without my name or contact details — with the Mufti.',
+    'I agree that Nagina Social Welfare may store my question and contact details to answer it, and present the question — without my name or contact details — to Mufti Sahib.',
   'ifta.ask.privacyLink': 'See our privacy notice.',
   'ifta.ask.submit': 'Send my question',
   'ifta.ask.submitting': 'Sending…',
@@ -1852,10 +1852,10 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.track.status.with_mufti': 'With Mufti Sahib',
   'ifta.track.status.answered': 'Answered',
   'ifta.track.status.closed': 'Closed',
-  'ifta.track.hint.received': 'Our office has your question and will send it to Mufti Sahib shortly.',
+  'ifta.track.hint.received': 'Our office has your question and will present it to Mufti Sahib shortly.',
   'ifta.track.hint.with_mufti': 'Mufti Sahib is preparing the written answer. A written fatwa takes at least 24 hours.',
   'ifta.track.hint.answered':
-    'Mufti Sahib has answered your question. The answer is below, and we have also sent it to you.',
+    'Mufti Sahib has kindly answered your question. The answer is below, and we have also sent it to you.',
   'ifta.track.hint.closed': 'Our office has closed this question.',
   'ifta.track.closedNote': 'Note from the office',
   'ifta.track.submitted': 'Sent',
@@ -1874,4 +1874,23 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.fatwa.back': 'Back to Darul Ifta',
   'ifta.fatwa.askOwn': 'Ask your own question',
   'ifta.fatwa.heading': 'Question {ref}',
+  // Mufti Sahib's profile (/darul-ifta/mufti-khalil-ahmad-yousafi/). Facts confirmed by Nagina only.
+  'ifta.mufti.fullName': 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib',
+  'ifta.mufti.crumb': 'Mufti Sahib',
+  'ifta.mufti.eyebrow': 'Darul Ifta',
+  'ifta.mufti.prayer': 'May Allah preserve him and increase his blessings.',
+  'ifta.mufti.intro':
+    'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib is the son of Munir-e-Islam, Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ. He kindly answers the questions sent to our Darul Ifta, in the light of the Hanafi school of the Ahl-e-Sunnat wa al-Jama‘at.',
+  'ifta.mufti.familyTitle': 'His blessed family',
+  'ifta.mufti.familyText':
+    'Mufti Sahib is a son (Sahibzada) of Munir-e-Islam, Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ, the beloved scholar and Sufi guide whose teaching of sweet manner, patience, knowledge and charity continues to light the work of Nagina Social Welfare and Markaz Deen-e-Islam.',
+  'ifta.mufti.familyLink': 'Read about Munir-e-Islam',
+  'ifta.mufti.serviceTitle': 'His service at Darul Ifta',
+  'ifta.mufti.service1': 'Every answer is written by Mufti Sahib himself. No answer is written by our office or by AI.',
+  'ifta.mufti.service2': 'As Mufti Sahib has advised, a written fatwa takes at least 24 hours. Some questions need longer.',
+  'ifta.mufti.service3':
+    'Mufti Sahib lives in Pakistan. Our office in Peterborough respectfully presents each question to him without the asker’s name or contact details, and sends his answer back to the person who asked.',
+  'ifta.mufti.askCta': 'Ask Mufti Sahib a question',
+  'ifta.mufti.profileCta': 'About Mufti Sahib',
+  'ifta.mufti.cardTitle': 'About Mufti Sahib',
 };

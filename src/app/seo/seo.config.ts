@@ -647,12 +647,12 @@ export const DONATE_THANKS_SEO: PageSeo = {
 };
 
 export const DARUL_IFTA_SEO: PageSeo = {
-  title: 'Darul Ifta: Ask a Mufti Online | Nagina Social Welfare',
+  title: 'Darul Ifta: Ask Mufti Sahib Online | Nagina Social Welfare',
   description:
-    'Ask Mufti Dr Khalil Ahmad Yousafi Sahib a question in English or Urdu (Hanafi, Ahl-e-Sunnat). Read published answers. Written fatwas take at least 24 hours.',
+    'Ask Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib a question in English or Urdu (Hanafi, Ahl-e-Sunnat). Read published answers. Written fatwas take at least 24 hours.',
   path: '/darul-ifta/',
   keywords:
-    'Darul Ifta, ask a mufti online, fatwa UK, Hanafi fatwa, Ahl-e-Sunnat, Mufti Khalil Ahmad Yousafi, Islamic questions and answers, Markaz Deen-e-Islam',
+    'Darul Ifta, ask a mufti online, fatwa UK, Hanafi fatwa, Ahl-e-Sunnat, Mufti Dr Khalil Ahmad Yousafi Sahib, Islamic questions and answers, Markaz Deen-e-Islam',
   type: 'website',
   breadcrumb: 'Darul Ifta',
   changefreq: 'weekly',
@@ -677,6 +677,20 @@ export const DARUL_IFTA_TRACK_SEO: PageSeo = {
   path: '/darul-ifta/track/',
   type: 'website',
   robots: 'noindex, follow',
+};
+
+export const DARUL_IFTA_MUFTI_SEO: PageSeo = {
+  title: 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib | Darul Ifta',
+  description:
+    'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib, son of Munir-e-Islam Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ, answers questions sent to Nagina’s Darul Ifta.',
+  path: '/darul-ifta/mufti-khalil-ahmad-yousafi/',
+  image: '/og/darul-ifta.png',
+  keywords:
+    'Mufti Dr Khalil Ahmad Yousafi Sahib, Mufti Khalil Ahmad Yousafi, Munir-e-Islam, Allama Munir Ahmed Yusufi, Darul Ifta UK, Hanafi mufti',
+  type: 'website',
+  breadcrumb: 'Mufti Sahib',
+  changefreq: 'monthly',
+  priority: 0.6,
 };
 
 /** Route default for `/darul-ifta/:reference`; the page replaces it once the answer loads. */
@@ -853,4 +867,5 @@ export const PUBLIC_SEO_PAGES: readonly PageSeo[] = [
   DARUL_IFTA_SEO,
   DARUL_IFTA_ASK_SEO,
   DARUL_IFTA_TRACK_SEO,
+  DARUL_IFTA_MUFTI_SEO,
 ];

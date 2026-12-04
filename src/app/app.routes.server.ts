@@ -39,6 +39,7 @@ export const serverRoutes: ServerRoute[] = [
   // question, and answers are published at any time, so those two render in the browser.
   { path: 'darul-ifta/ask', renderMode: RenderMode.Prerender },
   { path: 'darul-ifta/track', renderMode: RenderMode.Client },
+  { path: 'darul-ifta/mufti-khalil-ahmad-yousafi', renderMode: RenderMode.Prerender },
   { path: 'darul-ifta/:reference', renderMode: RenderMode.Client },
   {
     path: 'blog/:slug',

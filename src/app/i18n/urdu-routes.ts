@@ -37,6 +37,7 @@ export const URDU_PAGE_PATHS: readonly string[] = [
   '/terms-and-conditions/',
   '/darul-ifta/',
   '/darul-ifta/ask/',
+  '/darul-ifta/mufti-khalil-ahmad-yousafi/',
 ];
 
 /** Blog articles are dynamic: any "/blog/<slug>/" can have an Urdu twin (only those with Urdu text are prerendered and indexed). */
