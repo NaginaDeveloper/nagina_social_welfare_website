@@ -22,6 +22,21 @@ assert.equal(classifyQuestion('What is the Finality of Prophethood?'), 'islamic'
 
 // Personal fatwa questions go to Mufti Sahib on the Darul Ifta page; the assistant says it is not a mufti.
 assert.equal(classifyQuestion('Should I divorce my wife? I need a personal ruling'), 'personal_fatwa');
+// Questions about the Darul Ifta or Mufti Sahib get the fixed, exact reply; personal cases still do not.
+assert.equal(classifyQuestion('Who is Mufti Khalil Ahmad Yousafi?'), 'darul_ifta');
+assert.equal(classifyQuestion('What is the Darul Ifta and how long does an answer take?'), 'darul_ifta');
+assert.equal(classifyQuestion('دارالافتاء میں سوال کیسے بھیجیں؟'), 'darul_ifta');
+assert.equal(classifyQuestion('مفتی صاحب کون ہیں؟'), 'darul_ifta');
+assert.equal(classifyQuestion('Mufti Sahib, my husband wants a divorce, what should I do?'), 'personal_fatwa');
+assert.notEqual(classifyQuestion('Who was Allama Munir Ahmed Yusufi?'), 'darul_ifta');
+for (const q of ['Who is Mufti Khalil Ahmad Yousafi?', 'دارالافتاء میں سوال کیسے بھیجیں؟']) {
+  const reply = gentleScopeReply('darul_ifta', q) ?? '';
+  assert.ok(reply.includes('/darul-ifta/ask/'), 'darul_ifta reply links the ask form');
+  assert.ok(reply.includes('24'), 'darul_ifta reply gives the 24-hour minimum');
+  assert.ok(reply.includes('mufti-khalil-ahmad-yousafi'), 'darul_ifta reply links the profile');
+  assert.ok(/Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib|حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی/.test(reply), 'full respectful name');
+  assert.ok(!/@/.test(reply), 'no email address to get wrong');
+}
 const fatwaReplyEn = gentleScopeReply('personal_fatwa', 'Should I divorce my wife? I need a personal ruling') ?? '';
 assert.ok(fatwaReplyEn.includes(DARUL_IFTA_URL), 'English personal-fatwa reply links Darul Ifta');
 assert.ok(fatwaReplyEn.includes('not a mufti'), 'English personal-fatwa reply says it is not a mufti');
