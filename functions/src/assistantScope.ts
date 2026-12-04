@@ -160,8 +160,8 @@ export function gentleScopeReply(scope: QuestionScope, query: string): string | 
 
   if (scope === 'off_topic') {
     return language === 'ur'
-      ? 'جزاک اللہ! میں Nagina Assistant ہوں اور نرمی سے اسلامی رہنمائی (اہلِ سنت والجماعت کے مطابق) اور Nagina Social Welfare کی ویب سائٹ سے متعلق معلومات میں مدد کر سکتا ہوں — جیسے عقائد، رہنمائی، عطیات، رابطہ اور نماز کے اوقات۔\n\nاگر آپ کو کتابوں یا Seedha Rasta library سے متعلق سوال ہو تو براہِ کرم واضح طور پر پوچھیں۔ ذاتی شرعی فیصلے کے لیے Markaz سے رابطہ کریں۔'
-      : 'JazakAllah. I am here gently to help with Islamic guidance from our published Ahl al-Sunnah wa’l-Jama‘ah creed and guidance pages, and with Nagina Social Welfare website information such as donations, contact, and namaz times.\n\nIf your question is about the Seedha Rasta book library specifically, please ask about books directly. For personal religious rulings, please contact Markaz — I am not a mufti.';
+      ? `جزاک اللہ! میں Nagina Assistant ہوں اور نرمی سے اسلامی رہنمائی (اہلِ سنت والجماعت کے مطابق) اور Nagina Social Welfare کی ویب سائٹ سے متعلق معلومات میں مدد کر سکتا ہوں — جیسے عقائد، رہنمائی، عطیات، رابطہ اور نماز کے اوقات۔\n\nاگر آپ کو کتابوں یا Seedha Rasta library سے متعلق سوال ہو تو براہِ کرم واضح طور پر پوچھیں۔ ذاتی شرعی مسئلے کے لیے ہمارے دارالافتاء میں مفتی صاحب سے سوال پوچھیں: ${DARUL_IFTA_URL}`
+      : `JazakAllah. I am here gently to help with Islamic guidance from our published Ahl al-Sunnah wa’l-Jama‘ah creed and guidance pages, and with Nagina Social Welfare website information such as donations, contact, and namaz times.\n\nIf your question is about the Seedha Rasta book library specifically, please ask about books directly. For a personal religious ruling, please ask Mufti Sahib on our Darul Ifta page: ${DARUL_IFTA_URL} — I am not a mufti.`;
   }
 
   if (scope === 'personal_fatwa') {
@@ -175,12 +175,12 @@ export function gentleScopeReply(scope: QuestionScope, query: string): string | 
 
 export function standardDisclaimer(query: string): string {
   return detectQuestionLanguage(query) === 'ur'
-    ? 'یہ معاون مفتی نہیں ہے۔ ہماری شائع شدہ اہلِ سنت والجماعت کی معلومات اور ویب سائٹ کے مطابق عام رہنمائی دیتا ہے۔ ذاتی شرعی فیصلوں کے لیے براہِ راست Markaz سے رابطہ کریں۔'
-    : 'This assistant is not a mufti. It offers gentle general guidance from our published Ahl al-Sunnah wa’l-Jama‘ah material and website information. For personal religious rulings, please contact Markaz directly.';
+    ? `یہ معاون مفتی نہیں ہے۔ ہماری شائع شدہ اہلِ سنت والجماعت کی معلومات اور ویب سائٹ کے مطابق عام رہنمائی دیتا ہے۔ ذاتی شرعی مسائل کے لیے ہمارے دارالافتاء میں مفتی صاحب سے سوال پوچھیں: ${DARUL_IFTA_URL}`
+    : `This assistant is not a mufti. It offers gentle general guidance from our published Ahl al-Sunnah wa’l-Jama‘ah material and website information. For a personal religious ruling, please ask Mufti Sahib on our Darul Ifta page: ${DARUL_IFTA_URL}`;
 }
 
 export function generalGuidanceDisclaimer(query: string): string {
   return detectQuestionLanguage(query) === 'ur'
-    ? 'یہ معاون مفتی نہیں ہے۔ یہ جواب عمومی اہلِ سنت والجماعت رہنمائی پر مبنی ہے، نہ کہ ذاتی فتوی۔ مزید یقین یا تفصیل کے لیے Markaz سے رابطہ کریں۔'
-    : 'This assistant is not a mufti. This answer offers gentle general Ahl al-Sunnah wa’l-Jama‘ah guidance rather than a personal ruling. Please contact Markaz for certainty or personal matters.';
+    ? `یہ معاون مفتی نہیں ہے۔ یہ جواب عمومی اہلِ سنت والجماعت رہنمائی پر مبنی ہے، نہ کہ ذاتی فتویٰ۔ ذاتی مسئلے کے لیے ہمارے دارالافتاء میں مفتی صاحب سے سوال پوچھیں: ${DARUL_IFTA_URL}`
+    : `This assistant is not a mufti. This answer offers gentle general Ahl al-Sunnah wa’l-Jama‘ah guidance rather than a personal ruling. For a personal matter, please ask Mufti Sahib on our Darul Ifta page: ${DARUL_IFTA_URL}`;
 }

@@ -254,12 +254,12 @@ export class BasicBeliefs {
           question: 'Is this website or assistant a mufti?',
           questionUr: 'کیا یہ ویب سائٹ یا اسسٹنٹ مفتی ہے؟',
           answer:
-            'No. This page, and the Nagina Assistant, offer general creed and site information — not binding personal fatwas. For marriage, divorce, inheritance, or any individual ruling, please contact Markaz Deen-e-Islam directly.',
+            'No. This page, and the Nagina Assistant, offer general creed and site information — not binding personal fatwas. For marriage, divorce, inheritance, or any individual ruling, please ask Mufti Sahib through our Darul Ifta.',
           answerUr:
-            'نہیں۔ یہ صفحہ اور نگینہ اسسٹنٹ عمومی عقیدہ اور سائٹ کی معلومات دیتے ہیں — ذاتی پابند فتاویٰ نہیں۔ نکاح، طلاق، وراثت یا کسی انفرادی حکم کے لیے براہِ راست مرکز دینِ اسلام سے رابطہ کریں۔',
-          relatedPath: '/contact',
-          relatedLabel: 'Contact Markaz',
-          relatedLabelUr: 'مرکز سے رابطہ',
+            'نہیں۔ یہ صفحہ اور نگینہ اسسٹنٹ عمومی عقیدہ اور سائٹ کی معلومات دیتے ہیں — ذاتی پابند فتاویٰ نہیں۔ نکاح، طلاق، وراثت یا کسی انفرادی حکم کے لیے ہمارے دارالافتاء میں مفتی صاحب سے سوال پوچھیں۔',
+          relatedPath: '/darul-ifta',
+          relatedLabel: 'Ask Mufti Sahib (Darul Ifta)',
+          relatedLabelUr: 'مفتی صاحب سے سوال پوچھیں (دارالافتاء)',
         },
         {
           question: 'Does Nagina present all Islamic groups as equally valid?',

@@ -1251,7 +1251,7 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'assistant.welcome':
     'Assalamu alaikum (peace be upon you). I can gently help with Ahl al-Sunnah wa’l-Jama‘ah creed and guidance — first from our published Nagina pages, and when needed from broader Gemini Islamic knowledge within the same school of thought — plus website questions such as donations, contact, and prayer (Salah) times, in English or Urdu.',
   'assistant.disclaimer':
-    'I am not a mufti (a scholar who issues personal rulings). For personal religious rulings, please contact Markaz directly.',
+    'I am not a mufti (a scholar who issues personal rulings). For a personal religious ruling, please ask Mufti Sahib through our Darul Ifta.',
   'assistant.call': 'Call',
   'assistant.whatsapp': 'WhatsApp',
   'assistant.emailAction': 'Email',
