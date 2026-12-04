@@ -35,6 +35,8 @@ export const URDU_PAGE_PATHS: readonly string[] = [
   '/contact/',
   '/blog/',
   '/terms-and-conditions/',
+  '/darul-ifta/',
+  '/darul-ifta/ask/',
 ];
 
 /** Blog articles are dynamic: any "/blog/<slug>/" can have an Urdu twin (only those with Urdu text are prerendered and indexed). */

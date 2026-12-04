@@ -8,11 +8,20 @@ import {
   type RankedAssistantChunk,
 } from './assistantRetrieval';
 import type { StoredAssistantChunk } from './assistantShared';
-import { classifyQuestion } from './assistantScope';
+import { DARUL_IFTA_URL, classifyQuestion, gentleScopeReply } from './assistantScope';
 
 assert.equal(classifyQuestion('How do I help with funeral costs in Manchester?'), 'site_help');
 assert.equal(classifyQuestion('ڈیتھ کمیٹی کیا ہے؟'), 'site_help');
 assert.equal(classifyQuestion('What is the Finality of Prophethood?'), 'islamic');
+
+// Personal fatwa questions go to Mufti Sahib on the Darul Ifta page; the assistant says it is not a mufti.
+assert.equal(classifyQuestion('Should I divorce my wife? I need a personal ruling'), 'personal_fatwa');
+const fatwaReplyEn = gentleScopeReply('personal_fatwa', 'Should I divorce my wife? I need a personal ruling') ?? '';
+assert.ok(fatwaReplyEn.includes(DARUL_IFTA_URL), 'English personal-fatwa reply links Darul Ifta');
+assert.ok(fatwaReplyEn.includes('not a mufti'), 'English personal-fatwa reply says it is not a mufti');
+const fatwaReplyUr = gentleScopeReply('personal_fatwa', 'کیا مجھے طلاق دینی چاہیے؟ فتوی چاہیے') ?? '';
+assert.ok(fatwaReplyUr.includes(DARUL_IFTA_URL), 'Urdu personal-fatwa reply links Darul Ifta');
+assert.ok(fatwaReplyUr.includes('مفتی نہیں'), 'Urdu personal-fatwa reply says it is not a mufti');
 
 assert.equal(
   isAssistantApprovedDeenLearnRecord(

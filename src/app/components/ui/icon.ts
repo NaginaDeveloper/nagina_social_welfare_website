@@ -24,7 +24,10 @@ export type UiIconName =
   | 'check'
   | 'logout'
   | 'download'
-  | 'clock';
+  | 'clock'
+  // Darul Ifta
+  | 'print'
+  | 'search';
 
 /**
  * One shared set of stroke icons (24×24 viewBox, currentColor). Size with the
@@ -215,6 +218,18 @@ export type UiIconName =
         }
         @case ('download') {
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" />
+        }
+        @case ('fatwa') {
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M8.5 12.5h7M8.5 16h4.5" />
+        }
+        @case ('print') {
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 8V3.5h10V8M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 13.5h10v7H7z" />
+        }
+        @case ('search') {
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="m20 20-3.5-3.5" />
         }
         @case ('clock') {
           <circle cx="12" cy="12" r="8.5" />

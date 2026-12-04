@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { centrePath } from '../../config/centre-pages.config';
-import { buildNavGroups, type NavLink } from '../../config/navigation.config';
+import { DARUL_IFTA_LINK, buildNavGroups, type NavLink } from '../../config/navigation.config';
 import { NEXT_STEPS } from '../../config/next-steps.config';
 import { LanguageService } from '../../i18n/language.service';
 import { campusTown } from '../../models/campus';
@@ -10,6 +10,7 @@ import { RelatedPages, type RelatedPageLink } from '../related-pages/related-pag
 /** Links not in the header menus but worth cross-linking. */
 const EXTRA_LINKS: readonly NavLink[] = [
   { labelKey: 'nav.memberLogin', path: '/membership/login', hintKey: 'nav.memberLoginHint', icon: 'privacy' },
+  DARUL_IFTA_LINK,
 ];
 
 /**

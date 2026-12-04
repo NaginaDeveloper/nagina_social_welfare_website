@@ -70,13 +70,17 @@ export class App implements OnInit {
       path === '/apply' ||
       path.startsWith('/apply/') ||
       path === '/membership' ||
-      path.startsWith('/membership/');
+      path.startsWith('/membership/') ||
+      path.startsWith('/darul-ifta/ask') ||
+      path.startsWith('/darul-ifta/track');
     this.showDonateInvite.set(!hide);
   }
 
   private syncAssistantVisibility(url: string): void {
     const path = withoutUrduPrefix(url).split('?')[0].split('#')[0] || '/';
-    this.showFloatingAssistant.set(path !== '/assistant');
+    // The AI assistant is not a mufti: keep it off the Darul Ifta pages, where Mufti Sahib answers.
+    const ifta = path === '/darul-ifta' || path.startsWith('/darul-ifta/');
+    this.showFloatingAssistant.set(path !== '/assistant' && !ifta);
     // The contact page is already full of WhatsApp buttons.
     this.showFloatingWhatsapp.set(path !== '/contact');
   }

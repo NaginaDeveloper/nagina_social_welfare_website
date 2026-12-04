@@ -6,6 +6,9 @@ import {
 
 export type QuestionScope = 'islamic' | 'site_help' | 'personal_fatwa' | 'off_topic';
 
+/** Where personal fatwa questions go: Mufti Sahib answers them there (the assistant is not a mufti). */
+export const DARUL_IFTA_URL = 'https://www.naginasocialwelfare.co.uk/darul-ifta';
+
 const SITE_HELP =
   /\b(donate|donation|contact|namaz|prayer|qibla|books?|library|sermon|event|app|assistant|portal|login|member|sumup|paypal|natwest|payit|email|phone|address|privacy|website|site|apply|admission|madrasa|enrol|enroll|about|zakat|calculator|nisab|funeral|janaz[ae]h?|centre|center|branch|peterborough|manchester|partington)\b/i;
 const SITE_HELP_UR =
@@ -163,8 +166,8 @@ export function gentleScopeReply(scope: QuestionScope, query: string): string | 
 
   if (scope === 'personal_fatwa') {
     return language === 'ur'
-      ? 'جزاک اللہ، آپ کا سوال سمجھ میں آ گیا۔ ذاتی یا پیچیدہ شرعی معاملات — جیسے طلاق، نکاح، طبی یا خاندانی فیصلے — کے لیے میں یہاں مفتی کی جگہ نہیں لے سکتا۔\n\nبراہِ کرم Markaz Deen-e-Islam سے براہِ راست رابطہ کریں تاکہ آپ کو مناسب رہنمائی مل سکے۔ میں عام اسلامی معلومات اور ویب سائٹ سے متعلق سوالات میں مدد کر سکتا ہوں۔'
-      : 'JazakAllah — I understand your question. For personal or sensitive religious matters such as marriage, divorce, or individual rulings, I cannot replace speaking with a scholar at Markaz.\n\nPlease contact Markaz Deen-e-Islam directly for proper guidance. I can still help with general Islamic information from our published Ahl al-Sunnah material and with website questions.';
+      ? `جزاک اللہ، آپ کا سوال سمجھ میں آ گیا۔ میں مفتی نہیں ہوں، اس لیے ذاتی یا پیچیدہ شرعی معاملات — جیسے طلاق، نکاح، طبی یا خاندانی فیصلے — پر فتویٰ نہیں دے سکتا۔\n\nآپ ہمارے دارالافتاء میں مفتی صاحب سے اپنا سوال پوچھ سکتے ہیں: ${DARUL_IFTA_URL}\nسوال پہلے ہمارے دفتر آتا ہے، اور تحریری جواب میں کم از کم 24 گھنٹے لگتے ہیں۔ میں عام اسلامی معلومات اور ویب سائٹ سے متعلق سوالات میں مدد کر سکتا ہوں۔`
+      : `JazakAllah — I understand your question. I am not a mufti, so I cannot give a ruling on personal or sensitive religious matters such as marriage, divorce, or individual cases.\n\nYou can ask Mufti Sahib your question on our Darul Ifta page: ${DARUL_IFTA_URL}\nQuestions come to our office first, and a written answer takes at least 24 hours. I can still help with general Islamic information from our published Ahl al-Sunnah material and with website questions.`;
   }
 
   return null;

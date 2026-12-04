@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import { TRANSLATIONS_EN } from '../i18n/translations';
+import { TRANSLATIONS_UR } from '../i18n/translations.ur';
+import {
+  IFTA_CATEGORIES,
+  fatwaHeading,
+  fatwaMatches,
+  formatIftaDate,
+  iftaCategoryKey,
+  iftaParagraphs,
+  iftaStepIndex,
+  isValidIftaEmail,
+  isValidIftaWhatsapp,
+  looksLikeIftaReference,
+  normaliseIftaReference,
+} from './darul-ifta';
+
+describe('Darul Ifta model', () => {
+  it('uses the categories from the API contract, each with an English and Urdu label', () => {
+    expect([...IFTA_CATEGORIES]).toEqual([
+      'aqeedah', 'taharah', 'salah', 'sawm', 'zakat', 'hajj', 'nikah', 'business', 'food', 'other',
+    ]);
+    expect(TRANSLATIONS_EN[iftaCategoryKey('nikah')]).toBe('Marriage & family');
+    expect(TRANSLATIONS_UR[iftaCategoryKey('food')]).toBe('حلال و حرام (خوراک)');
+    expect(iftaCategoryKey('unknown')).toBe('ifta.category.other');
+  });
+
+  it('has every Darul Ifta string in both English and Urdu', () => {
+    const iftaKeys = (table: Record<string, string>) =>
+      Object.keys(table).filter((k) => k.startsWith('ifta.') || k.startsWith('nav.darulIfta')).sort();
+    expect(iftaKeys(TRANSLATIONS_UR)).toEqual(iftaKeys(TRANSLATIONS_EN));
+    for (const key of iftaKeys(TRANSLATIONS_UR)) {
+      expect(TRANSLATIONS_UR[key].trim(), key).not.toBe('');
+    }
+  });
+
+  it('never promises an answer within 24 hours', () => {
+    for (const [key, text] of Object.entries(TRANSLATIONS_EN)) {
+      if (!key.startsWith('ifta.') || !text.includes('24 hours')) continue;
+      expect(text, key).toContain('at least 24 hours');
+    }
+  });
+
+  it('normalises and recognises references', () => {
+    expect(normaliseIftaReference(' nsw-ifta-0001 ')).toBe('NSW-IFTA-0001');
+    expect(looksLikeIftaReference('nsw-ifta-0042')).toBe(true);
+    expect(looksLikeIftaReference('NSW-APP-0001')).toBe(false);
+    expect(looksLikeIftaReference('')).toBe(false);
+  });
+
+  it('checks email and WhatsApp numbers', () => {
+    expect(isValidIftaEmail('name@example.com')).toBe(true);
+    expect(isValidIftaEmail('name@example')).toBe(false);
+    expect(isValidIftaWhatsapp('07123 456789')).toBe(true);
+    expect(isValidIftaWhatsapp('+92 300 1234567')).toBe(true);
+    expect(isValidIftaWhatsapp('0044 (0)7123-456789')).toBe(true);
+    expect(isValidIftaWhatsapp('12345')).toBe(false);
+    expect(isValidIftaWhatsapp('07123+456789')).toBe(false);
+    expect(isValidIftaWhatsapp('call me')).toBe(false);
+  });
+
+  it('splits text into paragraphs', () => {
+    expect(iftaParagraphs('First line\r\n\r\nSecond\nThird  ')).toEqual(['First line', 'Second', 'Third']);
+    expect(iftaParagraphs(null)).toEqual([]);
+  });
+
+  it('uses the office title, else a short start of the question', () => {
+    expect(fatwaHeading({ title: ' Wudu with nail polish ', question: 'x' })).toBe('Wudu with nail polish');
+    const long = 'Is it permissible to combine prayers while travelling for work within the United Kingdom when the journey is long and tiring';
+    const heading = fatwaHeading({ title: '', question: long }, 60);
+    expect(heading.endsWith('…')).toBe(true);
+    expect(heading.length).toBeLessThanOrEqual(61);
+  });
+
+  it('searches the title and question, every word', () => {
+    const fatwa = { title: 'Zakat on gold', question: 'How much zakat is due on jewellery?' };
+    expect(fatwaMatches(fatwa, '')).toBe(true);
+    expect(fatwaMatches(fatwa, 'ZAKAT jewellery')).toBe(true);
+    expect(fatwaMatches(fatwa, 'zakat silver')).toBe(false);
+  });
+
+  it('orders the status steps and formats dates', () => {
+    expect(iftaStepIndex('received')).toBe(0);
+    expect(iftaStepIndex('with_mufti')).toBe(1);
+    expect(iftaStepIndex('answered')).toBe(2);
+    expect(iftaStepIndex('closed')).toBe(-1);
+    expect(formatIftaDate('2026-12-04T10:00:00Z')).toBe('4 December 2026');
+    expect(formatIftaDate('not a date')).toBe('');
+    expect(formatIftaDate(null)).toBe('');
+  });
+});

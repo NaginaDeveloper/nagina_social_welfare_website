@@ -295,6 +295,17 @@
   @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-bold text-gold-300;
 }
 
+/* Printing a page (e.g. a published fatwa): keep the content, drop the site chrome. */
+@media print {
+  app-header,
+  app-footer,
+  app-donate-invite,
+  app-next-steps,
+  [aria-label='Quick contact'] {
+    display: none !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   /* Matches sticky header (nav only); taller when event ticker is present */

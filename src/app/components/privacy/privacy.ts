@@ -103,6 +103,11 @@ export class Privacy {
         'Book covers, PDFs, and event images are loaded from Google Firebase Storage so we can publish our library and gatherings. Your browser contacts Google’s servers to download those files.',
     },
     {
+      title: 'Darul Ifta Questions',
+      body:
+        'When you ask a question through Darul Ifta at /darul-ifta (or send one to our office on WhatsApp), we collect your name, your email address and/or WhatsApp number, your town or city if you give it, the answer language and category you choose, your question, and your consents. We use this information only to answer your question. A question can reveal your religious beliefs, health or family life, so we ask for your explicit consent on the form before we store it. Questions are stored on our Firebase (Google Cloud) systems and handled by our office at Markaz Deen-e-Islam, Peterborough. The office removes your name and contact details and then sends the question to Mufti Dr Khalil Ahmad Yousafi in Pakistan, who writes the answer; he never receives your name or contact details. We send the answer to you by email or WhatsApp. The question and answer are published on this website only if you ticked the box to agree, and then without your name or contact details; private family matters such as divorce are never published. Your name and contact details are deleted 12 months after your question is answered. Your browser keeps the reference number and the email or WhatsApp number you gave in local storage on your device, so the tracking page can fill them in; you can clear this in your browser settings. You may email info@naginasocialwelfare.co.uk to exercise UK GDPR rights relating to a question you have sent.',
+    },
+    {
       title: 'Nagina Assistant',
       body:
         'Nagina Assistant is a chat-style helper trained on our published website content, guidance summaries, creed pages, and book-library extracts. Messages may be temporarily processed and logged on our Firebase infrastructure and sent to Google Gemini to generate a reply. The assistant is informational only and must not be relied on for binding fatwas, legal decisions, medical advice, or personal religious rulings.',

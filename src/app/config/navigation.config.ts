@@ -30,7 +30,8 @@ export type NavIcon =
   | 'assistant'
   | 'shield'
   | 'sparkle'
-  | 'pin';
+  | 'pin'
+  | 'fatwa';
 
 export interface NavLink {
   readonly labelKey: string;
@@ -69,6 +70,17 @@ export interface NavGroup {
   /** Every link in the group, in order — what the footer, search and "active section" checks use. */
   readonly items: readonly NavLink[];
 }
+
+/**
+ * Darul Ifta (questions to Mufti Sahib) sits on its own in the header, beside the
+ * menus, rather than inside one of them; the footer and related links use it too.
+ */
+export const DARUL_IFTA_LINK: NavLink = {
+  labelKey: 'nav.darulIfta',
+  hintKey: 'nav.darulIftaHint',
+  path: '/darul-ifta',
+  icon: 'fatwa',
+};
 
 function group(def: Omit<NavGroup, 'items'>): NavGroup {
   return { ...def, items: def.sections.flatMap((section) => section.items) };
@@ -331,6 +343,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     items: [
       { labelKey: 'nav.namazTimes', path: '/namaz', icon: 'mosque' },
       { labelKey: 'nav.quranMajeed', path: '/quran', icon: 'quran' },
+      DARUL_IFTA_LINK,
       { labelKey: 'nav.zakat', path: '/zakat', icon: 'zakat' },
       { labelKey: 'nav.seedhaRastah', path: '/seedha-rastah', icon: 'seedha' },
       { labelKey: 'nav.quiz', externalHref: ORGANIZATION.quizUrl, icon: 'quiz' },

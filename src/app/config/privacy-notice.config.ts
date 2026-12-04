@@ -6,4 +6,4 @@
 export const PRIVACY_NOTICE_VERSION = '2026-08-22';
 
 /** Human-readable date shown on /privacy */
-export const PRIVACY_NOTICE_UPDATED_LABEL = '6 October 2026';
+export const PRIVACY_NOTICE_UPDATED_LABEL = '4 December 2026';
