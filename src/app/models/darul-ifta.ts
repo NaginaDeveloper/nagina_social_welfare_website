@@ -32,6 +32,8 @@ export const IFTA_MUFTI_NAME_UR = 'حضرت مفتی ڈاکٹر خلیل احم�
 export const IFTA_MUFTI_PORTRAIT = '/brand/mufti-khalil-ahmad-yousafi-portrait.webp';
 /** The same photo, upright (3:4), for the gold arch frame in the Darul Ifta heroes. */
 export const IFTA_MUFTI_PORTRAIT_TALL = '/brand/mufti-khalil-ahmad-yousafi-portrait-tall.webp';
+/** Title of Mufti Sahib's PhD thesis (Islamic Studies), as written on its title page. */
+export const IFTA_MUFTI_THESIS_TITLE = 'سلسلہ نقشبندیہ میں تعمیرِ شخصیت کے اسالیب کا تحقیقی جائزہ';
 
 /**
  * "Answered by" name: Mufti Sahib's full respectful name in the page language,
