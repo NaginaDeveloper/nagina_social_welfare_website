@@ -1,10 +1,9 @@
 import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { whatsappHref } from '../../config/organization.config';
+import { ORGANIZATION, whatsappHref } from '../../config/organization.config';
 import { LanguageService } from '../../i18n/language.service';
 import {
   IFTA_CATEGORIES,
-  IFTA_MUFTI_PATH,
   fatwaHeading,
   fatwaMatches,
   formatIftaDate,
@@ -14,152 +13,226 @@ import {
 } from '../../models/darul-ifta';
 import { DarulIftaService } from '../../services/darul-ifta.service';
 import { IftaDisclaimer } from '../../components/darul-ifta/ifta-disclaimer';
+import { IftaHero } from '../../components/darul-ifta/ifta-hero';
+import { IftaMuftiCard } from '../../components/darul-ifta/ifta-mufti-card';
+import { IftaSteps } from '../../components/darul-ifta/ifta-steps';
+import { iftaCategoryIcon } from '../../components/darul-ifta/ifta-topics';
+import { IftaVerse } from '../../components/darul-ifta/ifta-verse';
 import { NextSteps } from '../../components/next-steps/next-steps';
-import { Icon } from '../../components/ui/icon';
+import { Icon, type UiIconName } from '../../components/ui/icon';
 import { WhatsappIcon } from '../../components/whatsapp-icon/whatsapp-icon';
 import { PageShell } from '../page-shell';
 
+type Rule = 'one' | 'details' | 'time' | 'duplicate' | 'privacy' | 'publish' | 'family';
+
 /**
- * Darul Ifta landing: what it is, how a question travels (office first, then Mufti Sahib),
- * the rules, and the published answers. The list is fetched in the browser only, so the
- * prerendered page never bakes in a stale list or an API error.
+ * Darul Ifta landing: who answers, why it is safe to ask, how a question travels (office
+ * first, then Mufti Sahib), the topics, the rules and the published answers. The list is
+ * fetched in the browser only, so the prerendered page never bakes in a stale list.
  */
 @Component({
   selector: 'app-darul-ifta-page',
-  imports: [PageShell, RouterLink, NextSteps, Icon, WhatsappIcon, IftaDisclaimer],
+  imports: [PageShell, RouterLink, NextSteps, Icon, WhatsappIcon, IftaDisclaimer, IftaHero, IftaMuftiCard, IftaSteps, IftaVerse],
   template: `
     <app-page-shell [title]="i18n.t('nav.darulIfta')">
       <div [attr.dir]="i18n.isUr() ? 'rtl' : null">
-        <!-- Hero -->
-        <section class="relative overflow-hidden bg-cream py-16 sm:py-24">
-          <div class="geo-pattern absolute inset-0 opacity-15" aria-hidden="true"></div>
-          <div class="relative site-wrap">
-            <div class="mx-auto max-w-3xl text-center">
-              <p class="eyebrow">{{ i18n.t('ifta.eyebrow') }}</p>
-              <h1 class="page-title mt-4">
-                {{ i18n.t('ifta.title') }}
-                @if (!i18n.isUr()) {
-                  <span class="mt-3 block font-urdu text-3xl font-normal leading-[1.9] text-gold-600 sm:text-4xl" lang="ur" dir="rtl">دارالافتاء</span>
-                }
-              </h1>
-              <p class="page-lead mx-auto">{{ i18n.t('ifta.lead') }}</p>
-              <a
-                [routerLink]="muftiPath"
-                class="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-4 py-2 text-sm font-semibold text-forest shadow-soft transition-colors hover:border-gold/60 hover:text-gold-700"
-                data-testid="ifta-mufti-badge"
-              >
-                <app-icon name="fatwa" size="h-4 w-4 text-gold-600" />
-                {{ i18n.t('ifta.answeredBy') }}
-                <app-icon name="arrow" size="h-3.5 w-3.5 text-gold-600 rtl:-scale-x-100" />
+        <app-ifta-hero
+          [eyebrow]="i18n.t('ifta.tagline')"
+          [title]="i18n.t('ifta.title')"
+          [urduTitle]="i18n.isUr() ? null : 'دارالافتاء'"
+          [lead]="i18n.t('ifta.lead')"
+          [split]="true"
+          [overlap]="true"
+        >
+          <div iftaHeroActions>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a routerLink="/darul-ifta/ask" class="btn btn-primary btn-lg" data-testid="ifta-ask-cta">
+                {{ i18n.t('ifta.askCta') }}
+                <app-icon name="arrow" size="h-4 w-4 rtl:-scale-x-100" />
               </a>
-              <div class="mt-8 flex flex-wrap justify-center gap-3">
-                <a routerLink="/darul-ifta/ask" class="btn btn-primary btn-lg" data-testid="ifta-ask-cta">
-                  {{ i18n.t('ifta.askCta') }}
-                  <app-icon name="arrow" size="h-4 w-4 rtl:-scale-x-100" />
-                </a>
-                <a [href]="whatsapp()" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
-                  <app-whatsapp-icon class="h-5 w-5" [inverse]="true" />
-                  {{ i18n.t('ifta.whatsappCta') }}
-                </a>
-              </div>
-              <p class="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-slate-warm">{{ i18n.t('ifta.whatsappNote') }}</p>
-              <a routerLink="/darul-ifta/track" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-700 hover:underline">
+              <a [href]="whatsapp()" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+                <app-whatsapp-icon class="h-5 w-5" [inverse]="true" />
+                {{ i18n.t('ifta.whatsappCta') }}
+              </a>
+            </div>
+            <p class="mt-4 max-w-xl text-xs leading-relaxed text-cream/65">{{ i18n.t('ifta.whatsappNote') }}</p>
+            <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-sm">
+              <a routerLink="/darul-ifta/track" class="inline-flex items-center gap-2 font-semibold text-gold-300 hover:text-gold-200">
+                <app-icon name="clock" size="h-4 w-4" />
                 {{ i18n.t('ifta.trackCta') }}
-                <app-icon name="arrow" size="h-3.5 w-3.5 rtl:-scale-x-100" />
               </a>
+              <a href="#published" class="inline-flex items-center gap-2 font-semibold text-cream/80 hover:text-white">
+                <app-icon name="search" size="h-4 w-4" />
+                {{ i18n.t('ifta.list.title') }}
+              </a>
+            </div>
+          </div>
+          <div iftaHeroAside>
+            <app-ifta-mufti-card variant="arch" [priority]="true" />
+          </div>
+        </app-ifta-hero>
+
+        <!-- Why ask here: pulled up over the hero -->
+        <section class="relative z-10 -mt-20 sm:-mt-24" [attr.aria-label]="i18n.t('ifta.pillarsLabel')">
+          <div class="site-wrap">
+            <ul class="grid gap-px overflow-hidden rounded-[2rem] border border-mist bg-mist shadow-portal sm:grid-cols-2 lg:grid-cols-4" data-testid="ifta-pillars">
+              @for (pillar of pillars; track pillar.key) {
+                <li class="flex items-start gap-4 bg-white p-5 sm:p-6">
+                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-100 to-gold-200/70 text-gold-700 ring-1 ring-gold/25" aria-hidden="true">
+                    <app-icon [name]="pillar.icon" size="h-6 w-6" [strokeWidth]="1.6" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block font-display text-lg font-bold leading-snug text-forest">{{ i18n.t('ifta.pillar.' + pillar.key + 'Title') }}</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-slate-warm">{{ i18n.t('ifta.pillar.' + pillar.key + 'Text') }}</span>
+                  </span>
+                </li>
+              }
+            </ul>
+          </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="py-16 sm:py-24" aria-labelledby="ifta-how">
+          <div class="site-wrap">
+            <div class="mx-auto max-w-2xl text-center">
+              <p class="eyebrow">{{ i18n.t('ifta.how.eyebrow') }}</p>
+              <h2 id="ifta-how" class="mt-3 font-display text-3xl font-bold text-forest sm:text-4xl">{{ i18n.t('ifta.how.title') }}</h2>
+              <p class="mt-3 text-base leading-relaxed text-slate-warm">{{ i18n.t('ifta.how.lead') }}</p>
+            </div>
+            <div class="mx-auto mt-12 max-w-5xl">
+              <app-ifta-steps layout="row" />
             </div>
           </div>
         </section>
 
-        <!-- How it works + rules -->
-        <section class="border-y border-mist bg-white py-14 sm:py-20" aria-labelledby="ifta-how">
-          <div class="site-wrap grid items-start gap-10 lg:grid-cols-[1.5fr_1fr]">
-            <div>
-              <h2 id="ifta-how" class="font-display text-3xl font-bold text-forest sm:text-4xl">{{ i18n.t('ifta.how.title') }}</h2>
-              <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-warm">{{ i18n.t('ifta.how.lead') }}</p>
-              <ol class="mt-8 grid gap-4 sm:grid-cols-2">
-                @for (step of steps; track step; let i = $index) {
-                  <li class="rounded-3xl border border-mist bg-sand/40 p-5">
-                    <span class="section-number">{{ i + 1 }}</span>
-                    <p class="mt-3 font-semibold text-forest">{{ i18n.t('ifta.how.step' + step + 'Title') }}</p>
-                    <p class="mt-1 text-sm leading-relaxed text-slate-warm">{{ i18n.t('ifta.how.step' + step + 'Text') }}</p>
-                  </li>
-                }
-              </ol>
-              <a
-                [routerLink]="muftiPath"
-                class="mt-6 flex items-center gap-4 rounded-3xl border border-gold/30 bg-cream p-5 transition-colors hover:border-gold/60"
-                data-testid="ifta-mufti-card"
-              >
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-white text-gold-600" aria-hidden="true">
-                  <app-icon name="fatwa" size="h-6 w-6" [strokeWidth]="1.5" />
-                </span>
-                <span class="min-w-0">
-                  <span class="block text-xs font-semibold uppercase tracking-wide text-gold-700">{{ i18n.t('ifta.mufti.cardTitle') }}</span>
-                  <span class="mt-0.5 block font-semibold text-forest">{{ i18n.t('ifta.mufti.fullName') }}</span>
-                </span>
-                <app-icon name="arrow" size="ms-auto h-4 w-4 shrink-0 text-gold-600 rtl:-scale-x-100" />
+        <!-- Topics: each one starts a question with that topic chosen -->
+        <section class="border-y border-mist bg-white py-16 sm:py-24" aria-labelledby="ifta-topics">
+          <div class="site-wrap">
+            <div class="flex flex-wrap items-end justify-between gap-6">
+              <div class="max-w-2xl">
+                <p class="eyebrow">{{ i18n.t('ifta.topics.eyebrow') }}</p>
+                <h2 id="ifta-topics" class="mt-3 font-display text-3xl font-bold text-forest sm:text-4xl">{{ i18n.t('ifta.topics.title') }}</h2>
+                <p class="mt-3 text-base leading-relaxed text-slate-warm">{{ i18n.t('ifta.topics.lead') }}</p>
+              </div>
+              <a routerLink="/darul-ifta/ask" class="btn btn-secondary-light">
+                {{ i18n.t('ifta.askCta') }}
+                <app-icon name="arrow" size="h-4 w-4 rtl:-scale-x-100" />
               </a>
             </div>
-            <div class="card-dark">
-              <div class="geo-pattern-dense absolute inset-0 opacity-50" aria-hidden="true"></div>
-              <div class="relative">
-                <h2 class="eyebrow-on-dark">{{ i18n.t('ifta.rules.title') }}</h2>
-                <ul class="mt-5 space-y-3.5">
-                  @for (rule of rules; track rule) {
-                    <li class="flex items-start gap-3 text-sm leading-relaxed text-cream/95">
-                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold-300" aria-hidden="true">
-                        <app-icon name="check" size="h-3 w-3" [strokeWidth]="2.6" />
-                      </span>
-                      <span>{{ i18n.t('ifta.rules.' + rule) }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
+            <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5" data-testid="ifta-topics">
+              @for (id of allCategories; track id) {
+                <li class="flex">
+                  <a
+                    routerLink="/darul-ifta/ask"
+                    [queryParams]="{ topic: id }"
+                    class="group flex w-full flex-col rounded-3xl border border-mist bg-cream p-4 transition duration-200 hover:-translate-y-0.5 hover:border-gold/50 hover:bg-white hover:shadow-soft sm:p-5"
+                  >
+                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest text-gold-300 shadow-soft transition-colors duration-200 group-hover:bg-gold group-hover:text-forest" aria-hidden="true">
+                      <app-icon [name]="categoryIcon(id)" size="h-6 w-6" [strokeWidth]="1.6" />
+                    </span>
+                    <span class="mt-4 font-display text-lg font-bold leading-snug text-forest">{{ i18n.t(categoryKey(id)) }}</span>
+                    <span class="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-gold-700">
+                      {{ i18n.t('ifta.topics.ask') }}
+                      <app-icon name="arrow" size="h-3 w-3 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        </section>
+
+        <!-- The verse, Mufti Sahib, and the rules -->
+        <section class="py-16 sm:py-24" aria-labelledby="ifta-rules">
+          <div class="site-wrap grid items-start gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+            <div class="space-y-5 lg:sticky lg:top-28">
+              <app-ifta-verse tone="dark" />
+              <app-ifta-mufti-card variant="compact" />
+            </div>
+            <div>
+              <p class="eyebrow">{{ i18n.t('ifta.rules.eyebrow') }}</p>
+              <h2 id="ifta-rules" class="mt-3 font-display text-3xl font-bold text-forest sm:text-4xl">{{ i18n.t('ifta.rules.title') }}</h2>
+              <ul class="mt-8 grid gap-3 sm:grid-cols-2" data-testid="ifta-rules">
+                @for (rule of rules; track rule.key; let last = $last) {
+                  <li [class]="last ? 'flex items-start gap-3.5 rounded-2xl border border-mist bg-white p-4 shadow-soft sm:col-span-2 sm:p-5' : 'flex items-start gap-3.5 rounded-2xl border border-mist bg-white p-4 shadow-soft sm:p-5'">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald-600" aria-hidden="true">
+                      <app-icon [name]="rule.icon" size="h-5 w-5" [strokeWidth]="1.7" />
+                    </span>
+                    <span class="pt-0.5 text-sm leading-relaxed text-forest" [class.leading-loose]="i18n.isUr()">{{ i18n.t('ifta.rules.' + rule.key) }}</span>
+                  </li>
+                }
+              </ul>
             </div>
           </div>
         </section>
 
         <!-- Published answers -->
-        <section id="published" class="bg-cream py-14 sm:py-20" aria-labelledby="ifta-published">
+        <section id="published" class="scroll-mt-24 border-t border-mist bg-white py-16 sm:py-24" aria-labelledby="ifta-published">
           <div class="site-wrap">
-            <h2 id="ifta-published" class="font-display text-3xl font-bold text-forest sm:text-4xl">{{ i18n.t('ifta.list.title') }}</h2>
-            <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-warm">{{ i18n.t('ifta.list.lead') }}</p>
+            <div class="max-w-2xl">
+              <p class="eyebrow">{{ i18n.t('ifta.list.eyebrow') }}</p>
+              <h2 id="ifta-published" class="mt-3 flex flex-wrap items-center gap-3 font-display text-3xl font-bold text-forest sm:text-4xl">
+                {{ i18n.t('ifta.list.title') }}
+                @if (fatwas().length) {
+                  <span class="pill bg-forest font-body text-gold-300">{{ fatwas().length }}</span>
+                }
+              </h2>
+              <p class="mt-3 text-base leading-relaxed text-slate-warm">{{ i18n.t('ifta.list.lead') }}</p>
+            </div>
 
             @if (state() === 'loading') {
-              <p class="mt-8 text-sm text-slate-warm" role="status" aria-live="polite">{{ i18n.t('ifta.list.loading') }}</p>
+              <ul class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
+                @for (n of [1, 2, 3]; track n) {
+                  <li class="animate-pulse rounded-3xl border border-mist bg-cream p-6">
+                    <div class="h-4 w-28 rounded-full bg-mist"></div>
+                    <div class="mt-5 h-6 w-4/5 rounded bg-mist"></div>
+                    <div class="mt-3 h-3 rounded bg-mist"></div>
+                    <div class="mt-2 h-3 w-2/3 rounded bg-mist"></div>
+                  </li>
+                }
+              </ul>
+              <p class="sr-only" role="status" aria-live="polite">{{ i18n.t('ifta.list.loading') }}</p>
             } @else if (state() === 'error') {
-              <div class="banner-info mt-8 flex flex-wrap items-center justify-between gap-3" role="status" data-testid="ifta-list-error">
+              <div class="banner-info mt-10 flex flex-wrap items-center justify-between gap-3" role="status" data-testid="ifta-list-error">
                 <span>{{ i18n.t('ifta.list.error') }}</span>
                 <button type="button" class="btn btn-sm btn-secondary-light" (click)="load()">{{ i18n.t('ifta.list.retry') }}</button>
               </div>
             } @else if (fatwas().length === 0) {
-              <div class="card mt-8 text-center" data-testid="ifta-list-empty">
-                <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold-600" aria-hidden="true">
-                  <app-icon name="fatwa" size="h-6 w-6" [strokeWidth]="1.5" />
-                </span>
-                <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-warm">{{ i18n.t('ifta.list.empty') }}</p>
-                <a routerLink="/darul-ifta/ask" class="btn btn-primary mt-5">{{ i18n.t('ifta.askCta') }}</a>
+              <div class="relative mt-10 overflow-hidden rounded-[2rem] border-2 border-dashed border-gold/30 bg-cream px-6 py-12 text-center sm:py-16" data-testid="ifta-list-empty">
+                <div class="geo-pattern absolute inset-0 opacity-40" aria-hidden="true"></div>
+                <div class="relative">
+                  <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-gold-300 to-gold text-forest shadow-soft" aria-hidden="true">
+                    <app-icon name="fatwa" size="h-7 w-7" [strokeWidth]="1.6" />
+                  </span>
+                  <p class="mx-auto mt-5 max-w-md text-base leading-relaxed text-forest">{{ i18n.t('ifta.list.empty') }}</p>
+                  <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <a routerLink="/darul-ifta/ask" class="btn btn-primary">{{ i18n.t('ifta.askCta') }}</a>
+                    <a [href]="whatsapp()" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-light">
+                      <app-whatsapp-icon class="h-4 w-4" />
+                      {{ i18n.t('ifta.whatsappCta') }}
+                    </a>
+                  </div>
+                </div>
               </div>
             } @else {
-              <div class="mt-8 space-y-4">
-                <label class="relative block max-w-xl">
+              <div class="mt-10 rounded-3xl border border-mist bg-cream p-4 sm:p-5">
+                <label class="relative block">
                   <span class="sr-only">{{ i18n.t('ifta.list.searchLabel') }}</span>
                   <app-icon name="search" size="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-warm/70" />
                   <input
                     type="search"
                     autocomplete="off"
                     enterkeyhint="search"
-                    class="w-full rounded-full border border-mist bg-white py-3 pe-4 ps-12 text-base text-forest shadow-soft outline-none placeholder:text-slate-warm/60 focus:border-gold/50 focus:ring-2 focus:ring-gold/30 sm:text-sm"
+                    class="w-full rounded-full border border-mist bg-white py-3.5 pe-4 ps-12 text-base text-forest shadow-soft outline-none placeholder:text-slate-warm/60 focus:border-gold/50 focus:ring-2 focus:ring-gold/30 sm:text-sm"
                     [placeholder]="i18n.t('ifta.list.searchPlaceholder')"
                     [value]="query()"
                     (input)="query.set($any($event.target).value)"
                   />
                 </label>
-                <div class="flex flex-wrap gap-2" role="group" [attr.aria-label]="i18n.t('ifta.list.filterLabel')">
+                <div class="mt-4 flex flex-wrap gap-2" role="group" [attr.aria-label]="i18n.t('ifta.list.filterLabel')">
                   <button
                     type="button"
-                    class="pill border transition-colors"
+                    class="pill min-h-9 border transition-colors"
                     [class]="category() === '' ? 'border-forest bg-forest text-cream' : 'border-mist bg-white text-forest hover:border-gold/50'"
                     [attr.aria-pressed]="category() === ''"
                     (click)="category.set('')"
@@ -169,11 +242,12 @@ import { PageShell } from '../page-shell';
                   @for (id of categories(); track id) {
                     <button
                       type="button"
-                      class="pill border transition-colors"
+                      class="pill min-h-9 border transition-colors"
                       [class]="category() === id ? 'border-forest bg-forest text-cream' : 'border-mist bg-white text-forest hover:border-gold/50'"
                       [attr.aria-pressed]="category() === id"
                       (click)="category.set(id)"
                     >
+                      <app-icon [name]="categoryIcon(id)" size="h-3.5 w-3.5" />
                       {{ i18n.t(categoryKey(id)) }}
                     </button>
                   }
@@ -186,28 +260,31 @@ import { PageShell } from '../page-shell';
                   <button type="button" class="btn btn-sm btn-secondary-light mt-4" (click)="clearFilters()">{{ i18n.t('ifta.list.clear') }}</button>
                 </div>
               } @else {
-                <ul class="mt-6 grid gap-4 md:grid-cols-2" data-testid="ifta-list">
+                <ul class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="ifta-list">
                   @for (fatwa of visible(); track fatwa.reference) {
                     <li class="flex">
                       <a
                         [routerLink]="['/darul-ifta', fatwa.reference]"
-                        class="group flex w-full flex-col rounded-3xl border border-mist bg-white p-5 shadow-soft transition-colors hover:border-gold/50 sm:p-6"
+                        class="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-mist bg-white p-5 shadow-soft transition duration-200 hover:-translate-y-0.5 hover:border-gold/50 sm:p-6"
                       >
+                        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-300 via-gold to-gold-600 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"></span>
                         <span class="flex flex-wrap items-center gap-2 text-xs text-slate-warm">
-                          <span class="pill bg-emerald/10 text-emerald-600">{{ i18n.t(categoryKey(fatwa.category)) }}</span>
+                          <span class="pill bg-emerald/10 text-emerald-600">
+                            <app-icon [name]="categoryIcon(fatwa.category)" size="h-3.5 w-3.5" />
+                            {{ i18n.t(categoryKey(fatwa.category)) }}
+                          </span>
                           <span class="font-mono tracking-wide" dir="ltr">{{ fatwa.reference }}</span>
-                          @if (date(fatwa.publishedAt || fatwa.answeredAt); as when) {
-                            <span aria-hidden="true">·</span>
-                            <span>{{ when }}</span>
-                          }
                         </span>
-                        <span dir="auto" class="mt-3 text-start font-display text-xl font-bold leading-snug text-forest">{{ heading(fatwa) }}</span>
+                        <span dir="auto" class="mt-4 text-start font-display text-xl font-bold leading-snug text-forest">{{ heading(fatwa) }}</span>
                         @if (fatwa.title) {
-                          <span dir="auto" class="mt-2 line-clamp-2 text-start text-sm leading-relaxed text-slate-warm">{{ fatwa.question }}</span>
+                          <span dir="auto" class="mt-2 line-clamp-3 text-start text-sm leading-relaxed text-slate-warm">{{ fatwa.question }}</span>
                         }
-                        <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-gold-700 group-hover:underline">
-                          {{ i18n.t('ifta.list.read') }}
-                          <app-icon name="arrow" size="h-3.5 w-3.5 rtl:-scale-x-100" />
+                        <span class="mt-auto flex items-center justify-between gap-3 border-t border-mist pt-4 text-xs text-slate-warm">
+                          <span>{{ date(fatwa.publishedAt || fatwa.answeredAt) }}</span>
+                          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-700">
+                            {{ i18n.t('ifta.list.read') }}
+                            <app-icon name="arrow" size="h-3.5 w-3.5 rtl:-scale-x-100" />
+                          </span>
                         </span>
                       </a>
                     </li>
@@ -215,6 +292,39 @@ import { PageShell } from '../page-shell';
                 </ul>
               }
             }
+
+            <!-- WhatsApp and tracking -->
+            <div class="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest via-emerald to-forest-800 p-6 text-cream shadow-portal sm:p-10">
+              <div class="geo-pattern-dense absolute inset-0 opacity-60" aria-hidden="true"></div>
+              <div class="absolute -top-24 end-[-4rem] h-72 w-72 rounded-full bg-gold/20 blur-3xl" aria-hidden="true"></div>
+              <div class="relative grid items-center gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
+                <div>
+                  <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">{{ i18n.t('ifta.ask.whatsappTitle') }}</h2>
+                  <p class="mt-2 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">{{ i18n.t('ifta.ask.whatsappText') }}</p>
+                  <div class="mt-5 flex flex-wrap items-center gap-4">
+                    <a [href]="whatsapp()" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+                      <app-whatsapp-icon class="h-5 w-5" [inverse]="true" />
+                      {{ i18n.t('ifta.whatsappCta') }}
+                    </a>
+                    <span class="text-sm text-cream/75">
+                      {{ i18n.t('ifta.cta.office') }}:
+                      <a [href]="'tel:' + phoneTel" class="font-semibold text-gold-300 hover:underline" dir="ltr">{{ phoneDisplay }}</a>
+                    </span>
+                  </div>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm sm:p-6">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold/15 text-gold-300" aria-hidden="true">
+                    <app-icon name="clock" size="h-5 w-5" />
+                  </span>
+                  <p class="mt-4 font-display text-xl font-bold text-white">{{ i18n.t('ifta.cta.trackTitle') }}</p>
+                  <p class="mt-1 text-sm leading-relaxed text-cream/75">{{ i18n.t('ifta.cta.trackText') }}</p>
+                  <a routerLink="/darul-ifta/track" class="btn btn-secondary mt-4">
+                    {{ i18n.t('ifta.trackCta') }}
+                    <app-icon name="arrow" size="h-4 w-4 rtl:-scale-x-100" />
+                  </a>
+                </div>
+              </div>
+            </div>
 
             <div class="mt-10">
               <app-ifta-disclaimer />
@@ -227,12 +337,27 @@ import { PageShell } from '../page-shell';
   `,
 })
 export class DarulIftaPage {
-  protected readonly muftiPath = IFTA_MUFTI_PATH;
   protected readonly i18n = inject(LanguageService);
   private readonly api = inject(DarulIftaService);
 
-  protected readonly steps = [1, 2, 3, 4] as const;
-  protected readonly rules = ['one', 'details', 'time', 'duplicate', 'privacy', 'publish', 'family'] as const;
+  protected readonly allCategories = IFTA_CATEGORIES;
+  protected readonly phoneDisplay = ORGANIZATION.phoneDisplay;
+  protected readonly phoneTel = ORGANIZATION.phoneTel;
+  protected readonly pillars: readonly { key: string; icon: UiIconName }[] = [
+    { key: 'quran', icon: 'quran' },
+    { key: 'hanafi', icon: 'seal' },
+    { key: 'private', icon: 'lock' },
+    { key: 'language', icon: 'language' },
+  ];
+  protected readonly rules: readonly { key: Rule; icon: UiIconName }[] = [
+    { key: 'one', icon: 'fatwa' },
+    { key: 'details', icon: 'book' },
+    { key: 'time', icon: 'clock' },
+    { key: 'duplicate', icon: 'search' },
+    { key: 'privacy', icon: 'lock' },
+    { key: 'publish', icon: 'eye' },
+    { key: 'family', icon: 'shield' },
+  ];
 
   protected readonly whatsapp = computed(() => whatsappHref(this.i18n.t('ifta.whatsappPrefill')));
 
@@ -274,6 +399,10 @@ export class DarulIftaPage {
 
   protected categoryKey(category: string): string {
     return iftaCategoryKey(category);
+  }
+
+  protected categoryIcon(category: string): UiIconName {
+    return iftaCategoryIcon(category);
   }
 
   protected heading(fatwa: PublicFatwa): string {
