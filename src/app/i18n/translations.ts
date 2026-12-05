@@ -1878,6 +1878,7 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.mufti.fullName': 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib',
   'ifta.mufti.crumb': 'Mufti Sahib',
   'ifta.mufti.eyebrow': 'Darul Ifta',
+  'ifta.mufti.portraitAlt': 'Portrait of Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib in a white turban and glasses',
   'ifta.mufti.prayer': 'May Allah preserve him and increase his blessings.',
   'ifta.mufti.intro':
     'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib is the son of Munir-e-Islam, Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ. He kindly answers the questions sent to our Darul Ifta, in the light of the Hanafi school of the Ahl-e-Sunnat wa al-Jama‘at.',

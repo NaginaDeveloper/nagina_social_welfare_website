@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../i18n/language.service';
-import { IFTA_MUFTI_NAME_UR } from '../../models/darul-ifta';
+import { IFTA_MUFTI_NAME_UR, IFTA_MUFTI_PORTRAIT } from '../../models/darul-ifta';
+import { imageTitle } from '../../config/image-seo.config';
 import { NextSteps } from '../../components/next-steps/next-steps';
 import { Icon } from '../../components/ui/icon';
 import { PageShell } from '../page-shell';
@@ -22,9 +23,19 @@ import { PageShell } from '../page-shell';
           <div class="geo-pattern absolute inset-0 opacity-15" aria-hidden="true"></div>
           <div class="relative site-wrap">
             <div class="mx-auto max-w-3xl text-center">
-              <span class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-gold/40 bg-white text-gold-600 shadow-soft" aria-hidden="true">
-                <app-icon name="fatwa" size="h-9 w-9" [strokeWidth]="1.4" />
-              </span>
+              <div class="mx-auto w-40 overflow-hidden rounded-full bg-white p-1.5 shadow-portal ring-2 ring-gold/40 sm:w-48">
+                <img
+                  [src]="portraitSrc"
+                  [attr.title]="imageTitle(portraitSrc)"
+                  [alt]="i18n.t('ifta.mufti.portraitAlt')"
+                  width="400"
+                  height="400"
+                  class="aspect-square w-full rounded-full object-cover"
+                  fetchpriority="high"
+                  decoding="async"
+                  data-testid="ifta-mufti-portrait"
+                />
+              </div>
               <p class="eyebrow mt-6">{{ i18n.t('ifta.mufti.eyebrow') }}</p>
               <h1 class="page-title mt-4" data-testid="ifta-mufti-name">
                 {{ i18n.t('ifta.mufti.fullName') }}
@@ -83,5 +94,7 @@ import { PageShell } from '../page-shell';
 export class DarulIftaMuftiPage {
   protected readonly i18n = inject(LanguageService);
   protected readonly nameUr = IFTA_MUFTI_NAME_UR;
+  protected readonly portraitSrc = IFTA_MUFTI_PORTRAIT;
+  protected readonly imageTitle = imageTitle;
   protected readonly service = ['service1', 'service2', 'service3'] as const;
 }

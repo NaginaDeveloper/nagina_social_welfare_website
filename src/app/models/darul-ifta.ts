@@ -28,6 +28,8 @@ export type IftaStatus = 'received' | 'with_mufti' | 'answered' | 'closed';
 export const IFTA_MUFTI_PATH = '/darul-ifta/mufti-khalil-ahmad-yousafi';
 export const IFTA_MUFTI_NAME_EN = 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib';
 export const IFTA_MUFTI_NAME_UR = 'حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی';
+/** Mufti Sahib's portrait on his profile page, cropped from /gallery/mashayikh-at-a-gathering.jpg (he is on the left). */
+export const IFTA_MUFTI_PORTRAIT = '/brand/mufti-khalil-ahmad-yousafi-portrait.webp';
 
 /**
  * "Answered by" name: Mufti Sahib's full respectful name in the page language,
