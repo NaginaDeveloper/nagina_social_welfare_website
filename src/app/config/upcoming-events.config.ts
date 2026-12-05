@@ -43,6 +43,43 @@ export interface UpcomingEvent {
  */
 export const LOCAL_DATED_EVENTS: readonly UpcomingEvent[] = [
   {
+    id: 'monthly-gathering-2026-12-06',
+    title: 'Monthly Gathering — Truthfulness',
+    titleUr: 'ماہانہ محفل — صداقت (سچائی)',
+    date: '2026-12-06',
+    time: '18:00',
+    endTime: '20:00',
+    whenLabel: 'Sunday, 6 December 2026 · 6:00–8:00pm',
+    whenLabelUr: 'اتوار، ۶ دسمبر ۲۰۲۶ · ۶:۰۰–۸:۰۰ شام',
+    highlights: 'Topic: Truthfulness',
+    highlightsUr: 'عنوان: صداقت (سچائی)',
+    summary:
+      '<p><strong>Monthly gathering</strong> for brothers.</p>' +
+      '<p>Topic: <strong>Truthfulness</strong>.</p>' +
+      '<p>Come together to remember Allah ﷻ and learn the Sunnah of Prophet Muhammad ﷺ. All brothers are warmly invited.</p>' +
+      '<p>Sunday 6 December · 6:00pm–8:00pm · Markaz Deen-e-Islam, 103 Burmer Road, Peterborough PE1 3HT</p>',
+    summaryUr:
+      '<p><strong>ماہانہ محفل</strong> — یہ پروگرام صرف بھائیوں کے لیے ہے۔</p>' +
+      '<p>عنوان: <strong>صداقت (سچائی)</strong>۔</p>' +
+      '<p>اللہ سبحانہ و تعالیٰ کی یاد اور نبی کریم ﷺ کی سنتوں کو سیکھنے کی بابرکت محفل۔ آپ تمام حضرات سے شرکت کی پرخلوص درخواست ہے۔</p>' +
+      '<p>اتوار ۶ دسمبر · شام ۶:۰۰–۸:۰۰ · مرکز دین اسلام، ۱۰۳ برمر روڈ، پیٹربرو</p>',
+    image: '/gallery/poster-monthly-gathering-dec-2026.webp',
+    imageAlt:
+      'Monthly Gathering poster — Topic: Truthfulness, Sunday 6 December 2026, 6:00–8:00pm at Markaz Deen-e-Islam, for brothers only',
+    images: [
+      {
+        id: 'monthly-gathering-2026-12-06-poster',
+        url: '/gallery/poster-monthly-gathering-dec-2026.webp',
+        alt: 'Monthly Gathering — Truthfulness, 6 December 2026',
+      },
+    ],
+    audience: 'Brothers only',
+    audienceUr: 'صرف بھائیوں کے لیے',
+    venue: 'Markaz Deen-e-Islam, 103 Burmer Road, Peterborough PE1 3HT',
+    whatsappPrefill:
+      'Assalamu alaikum, I would like to attend the Monthly Gathering (Truthfulness) on Sunday 6 December at Markaz Deen-e-Islam.',
+  },
+  {
     id: 'monthly-gathering-2026-11-08',
     title: 'Monthly Gathering — The Perfect Example ﷺ: The Pathway to Success',
     titleUr: 'ماہانہ محفل — اُسوۂ حسنہ ﷺ: کامیابی کا راستہ',
