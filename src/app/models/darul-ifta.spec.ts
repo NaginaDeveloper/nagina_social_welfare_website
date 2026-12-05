@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { TRANSLATIONS_EN } from '../i18n/translations';
 import { TRANSLATIONS_UR } from '../i18n/translations.ur';
 import { imageTitle } from '../config/image-seo.config';
+import { IFTA_CATEGORY_ICONS } from '../components/darul-ifta/ifta-topics';
+import { IFTA_VERSE_ARABIC } from '../components/darul-ifta/ifta-verse';
 import {
   IFTA_CATEGORIES,
   IFTA_MUFTI_NAME_EN,
@@ -42,7 +44,7 @@ describe('Darul Ifta model', () => {
   it('never promises an answer within 24 hours', () => {
     for (const [key, text] of Object.entries(TRANSLATIONS_EN)) {
       if (!key.startsWith('ifta.') || !text.includes('24 hours')) continue;
-      expect(text, key).toContain('at least 24 hours');
+      expect(text.toLowerCase(), key).toContain('at least 24 hours');
     }
   });
 
@@ -60,6 +62,21 @@ describe('Darul Ifta model', () => {
       for (const m of text.matchAll(/مفتی(?! صاحب| ڈاکٹر)/g)) {
         expect(text.slice(m.index ?? 0, (m.index ?? 0) + 9), key).toBe('مفتی نہیں');
       }
+    }
+  });
+
+  it('gives every topic its own icon on the redesigned pages', () => {
+    for (const id of IFTA_CATEGORIES) expect(IFTA_CATEGORY_ICONS[id], id).toBeTruthy();
+    expect(new Set(Object.values(IFTA_CATEGORY_ICONS)).size).toBe(IFTA_CATEGORIES.length);
+  });
+
+  it('quotes Surah An-Nahl 16:43 with the Kanzul Iman translation in both languages', () => {
+    expect(IFTA_VERSE_ARABIC).toContain('أَهْلَ ٱلذِّكْرِ');
+    expect(TRANSLATIONS_EN['ifta.verse.text']).toBe('So O people, ask the people of knowledge if you do not know.');
+    expect(TRANSLATIONS_UR['ifta.verse.text']).toContain('علم والوں سے پوچھو');
+    for (const key of ['ifta.verse.ref', 'ifta.tagline', 'ifta.mufti.sonOf', 'ifta.mufti.fatherAlt']) {
+      expect(TRANSLATIONS_EN[key], key).toBeTruthy();
+      expect(TRANSLATIONS_UR[key], key).toBeTruthy();
     }
   });
 

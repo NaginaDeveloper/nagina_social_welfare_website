@@ -30,11 +30,18 @@ export const IFTA_MUFTI_NAME_EN = 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib';
 export const IFTA_MUFTI_NAME_UR = 'حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی';
 /** Mufti Sahib's portrait on his profile page, cropped from /gallery/mashayikh-at-a-gathering.jpg (he is on the left). */
 export const IFTA_MUFTI_PORTRAIT = '/brand/mufti-khalil-ahmad-yousafi-portrait.webp';
+/** The same photo, upright (3:4), for the gold arch frame in the Darul Ifta heroes. */
+export const IFTA_MUFTI_PORTRAIT_TALL = '/brand/mufti-khalil-ahmad-yousafi-portrait-tall.webp';
 
 /**
  * "Answered by" name: Mufti Sahib's full respectful name in the page language,
  * unless the office recorded someone else.
  */
+/** True when the answer was written by Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib (his portrait may be shown). */
+export function iftaAnsweredByMufti(answeredBy: string | null | undefined): boolean {
+  return iftaAnsweredByName(answeredBy, 'en') === IFTA_MUFTI_NAME_EN;
+}
+
 export function iftaAnsweredByName(answeredBy: string | null | undefined, lang: 'en' | 'ur' = 'en'): string {
   const name = (answeredBy ?? '').trim();
   if (!name || /khalil\s+ahmad\s+yous[au]fi/i.test(name)) {

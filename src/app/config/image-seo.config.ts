@@ -5,6 +5,7 @@ const IMAGE_TITLES: Readonly<Record<string, string>> = {
   '/media/dome-of-the-rock-al-aqsa-jerusalem.webp': 'Al-Aqsa, Jerusalem',
   '/brand/allama-munir-ahmed-yusufi-portrait.jpg': 'Munir-e-Islam portrait',
   '/brand/mufti-khalil-ahmad-yousafi-portrait.webp': 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib',
+  '/brand/mufti-khalil-ahmad-yousafi-portrait-tall.webp': 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib',
   '/brand/nagina-social-welfare-uk-logo-256.webp': 'Nagina Social Welfare UK',
   '/brand/nagina-social-welfare-uk-logo-128.webp': 'Nagina Social Welfare UK',
   '/gallery/shajra/kashkool-e-yousufi-book-cover.jpg': 'Kashkool e Yousufi',
