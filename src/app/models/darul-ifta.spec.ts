@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { TRANSLATIONS_EN } from '../i18n/translations';
 import { TRANSLATIONS_UR } from '../i18n/translations.ur';
+import { imageTitle } from '../config/image-seo.config';
 import {
   IFTA_CATEGORIES,
   IFTA_MUFTI_NAME_EN,
   IFTA_MUFTI_NAME_UR,
+  IFTA_MUFTI_PORTRAIT,
   fatwaHeading,
   fatwaMatches,
   formatIftaDate,
@@ -59,6 +61,14 @@ describe('Darul Ifta model', () => {
         expect(text.slice(m.index ?? 0, (m.index ?? 0) + 9), key).toBe('مفتی نہیں');
       }
     }
+  });
+
+  it('describes Mufti Sahib\'s portrait with his full respectful name, with a hover title', () => {
+    expect(TRANSLATIONS_EN['ifta.mufti.portraitAlt']).toContain(IFTA_MUFTI_NAME_EN);
+    expect(TRANSLATIONS_UR['ifta.mufti.portraitAlt']).toContain(IFTA_MUFTI_NAME_UR);
+    expect(TRANSLATIONS_EN['ifta.mufti.portraitAlt'].length).toBeLessThanOrEqual(125);
+    expect(imageTitle(IFTA_MUFTI_PORTRAIT)).toBe(IFTA_MUFTI_NAME_EN);
+    expect(IFTA_MUFTI_PORTRAIT.split('/').pop()).toBe('mufti-khalil-ahmad-yousafi-portrait.webp');
   });
 
   it('shows Mufti Sahib\'s full respectful name as "answered by", in the page language', () => {
