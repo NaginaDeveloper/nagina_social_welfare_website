@@ -350,7 +350,7 @@ export function muftiPersonNode(urdu: boolean): Record<string, unknown> {
       { '@type': 'EducationalOrganization', name: 'Jamia Nizamia Rizvia' },
       { '@type': 'EducationalOrganization', name: 'Jamia Naeemia' },
       { '@type': 'CollegeOrUniversity', name: 'University of Management and Technology' },
-      { '@type': 'CollegeOrUniversity', name: 'Superior Imperial University' },
+      { '@type': 'CollegeOrUniversity', name: 'Imperial College of Business Studies, Lahore' },
     ],
     parent: { '@type': 'Person', name: 'Allama Munir Ahmed Yusufi', url: `${SITE_ORIGIN}/spiritual-guide/` },
     affiliation: { '@id': `${SITE_ORIGIN}/#organization` },

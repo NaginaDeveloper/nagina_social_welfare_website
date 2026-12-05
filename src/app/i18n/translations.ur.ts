@@ -1896,8 +1896,8 @@ export const TRANSLATIONS_UR: Record<string, string> = {
   'ifta.mufti.journey.mphil.place': 'یونیورسٹی آف مینجمنٹ اینڈ ٹیکنالوجی (UMT)',
   'ifta.mufti.journey.mphil.text': 'اعلیٰ تعلیم میں تحقیقی ڈگری۔',
   'ifta.mufti.journey.phd.title': 'ڈاکٹر آف فلاسفی (پی ایچ ڈی)',
-  'ifta.mufti.journey.phd.place': 'سپیریئر امپیریل یونیورسٹی',
-  'ifta.mufti.journey.phd.text': 'علومِ اسلامیہ میں ڈاکٹریٹ کی تحقیق۔',
+  'ifta.mufti.journey.phd.place': 'امپیریل کالج آف بزنس سٹڈیز، لاہور',
+  'ifta.mufti.journey.phd.text': 'آپ نے علومِ اسلامیہ میں ڈاکٹریٹ مکمل فرمائی۔',
   'ifta.mufti.expertise.eyebrow': 'علمی میدان',
   'ifta.mufti.expertise.title': 'آپ کے علمی و تحقیقی میدان',
   'ifta.mufti.expertise.lead':
