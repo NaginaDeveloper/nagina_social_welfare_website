@@ -318,9 +318,18 @@ html.has-event-ticker {
   --header-clearance: 6.5rem;
 }
 
-/* Rolling latest-event strip under the top of the fixed header */
+/*
+ * Rolling latest-event strip under the top of the fixed header. It runs for
+ * ever, so it gets its own compositor layer and keeps its paint to itself:
+ * otherwise Chrome repaints the whole fixed header every frame while the page
+ * scrolls, and on busy pages the header and the floating buttons flash.
+ */
+.event-ticker {
+  contain: paint;
+}
 .event-ticker-track {
   animation: event-ticker-scroll 36s linear infinite;
+  will-change: transform;
 }
 
 .event-ticker:hover .event-ticker-track,
@@ -806,13 +815,16 @@ html.urdu .spotlight-label {
 /*
  * From 1280px the Qur'an floats on the centre line of the screen, between the
  * guide and the Holy Mosques, set a little higher. The hero grid is centred
- * with equal padding, so 50% of it is the middle of the screen.
+ * with equal padding, so 50% of it is the middle of the screen. It sits 1rem
+ * below the fixed header (taller while the event ticker shows), and the grid's
+ * xl top padding is 4.5rem more, so the guide and the Holy Mosques keep their
+ * place beside it.
  */
 @media (min-width: 1280px) {
   .hero-quran {
     --hq-w: 8.75rem;
     width: var(--hq-w);
-    top: 4.5rem;
+    top: calc(var(--header-clearance) + 1rem);
     inset-inline-start: calc(50% - var(--hq-w) / 2);
   }
 }
