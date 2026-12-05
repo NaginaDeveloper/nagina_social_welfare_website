@@ -24,10 +24,14 @@ describe('Mufti Sahib’s introduction page', () => {
       .filter(([k]) => k.startsWith('ifta.mufti.journey.'))
       .map(([, v]) => v)
       .join(' ');
-    for (const place of ['Jamia Masjid Firdaus', 'Jamia Nizamia Rizvia', 'Jamia Naeemia', 'University of Management and Technology']) {
+    for (const place of ['Jamia Masjid Firdaus', 'Jamia Nizamia Rizvia', 'Jamia Naeemia', 'University of Management and Technology', 'Imperial College of Business Studies']) {
       expect(journey).toContain(place);
     }
     expect(IFTA_MUFTI_THESIS_TITLE).toContain('سلسلہ نقشبندیہ');
+    // Saeed confirmed (5 Dec 2026): the PhD is from Imperial, not "Superior", and it is completed.
+    expect(journey).not.toMatch(/Superior/);
+    expect(TRANSLATIONS_UR['ifta.mufti.journey.phd.place']).toContain('امپیریل');
+    expect(TRANSLATIONS_EN['ifta.mufti.journey.phd.text']).toMatch(/completed/);
   });
 
   it('keeps his date of birth and registration number off the site', () => {

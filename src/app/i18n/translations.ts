@@ -1929,8 +1929,8 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.mufti.journey.mphil.place': 'University of Management and Technology (UMT)',
   'ifta.mufti.journey.mphil.text': 'Postgraduate research in higher education.',
   'ifta.mufti.journey.phd.title': 'Doctor of Philosophy (Ph.D.)',
-  'ifta.mufti.journey.phd.place': 'Superior Imperial University',
-  'ifta.mufti.journey.phd.text': 'Doctoral research in Islamic Studies.',
+  'ifta.mufti.journey.phd.place': 'Imperial College of Business Studies, Lahore',
+  'ifta.mufti.journey.phd.text': 'He completed his doctorate in Islamic Studies.',
   'ifta.mufti.expertise.eyebrow': 'Fields of scholarship',
   'ifta.mufti.expertise.title': 'His areas of study and research',
   'ifta.mufti.expertise.lead':
