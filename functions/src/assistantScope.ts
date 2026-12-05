@@ -180,7 +180,7 @@ export function gentleScopeReply(scope: QuestionScope, query: string): string | 
     // A fixed reply, so facts about Mufti Sahib and the process are always exact.
     return language === 'ur'
       ? [
-          'ہمارا دارالافتاء ایک آن لائن فتویٰ سروس ہے۔ سوالات کے جوابات حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی اہلِ سنت کے حنفی مسلک کی روشنی میں عطا فرماتے ہیں۔ مفتی صاحب منیرِ اسلام علامہ منیر احمد یوسفی رحمۃ اللہ علیہ کے صاحبزادے ہیں۔',
+          'ہمارا دارالافتاء ایک آن لائن فتویٰ سروس ہے۔ سوالات کے جوابات حضرت مفتی ڈاکٹر خلیل احمد یوسفی صاحب مدظلہ العالی اہلِ سنت کے حنفی مسلک کی روشنی میں عطا فرماتے ہیں۔ مفتی صاحب منیرِ اسلام حضرت علامہ منیر احمد یوسفی رحمۃ اللہ علیہ کے صاحبزادے ہیں۔ آپ حافظِ قرآن ہیں؛ آپ نے جامعہ نظامیہ رضویہ سے درسِ نظامی اور جامعہ نعیمیہ سے تخصص فی الفقہ والافتاء مکمل فرمایا، اور علومِ اسلامیہ میں ایم فل اور پی ایچ ڈی کی ڈگریاں حاصل فرمائیں۔',
           '',
           'سوال کیسے بھیجیں:',
           `• فارم کے ذریعے: ${DARUL_IFTA_URL_UR}/ask/ (ایک فارم میں ایک سوال، مکمل تفصیل کے ساتھ)، یا واٹس ایپ پر ہمارے دفتر کو: ${OFFICE_WHATSAPP}`,
@@ -191,7 +191,7 @@ export function gentleScopeReply(scope: QuestionScope, query: string): string | 
           `مفتی صاحب کا تعارف: ${DARUL_IFTA_URL_UR}/mufti-khalil-ahmad-yousafi/`,
         ].join('\n')
       : [
-          'Our Darul Ifta is an online fatwa service. Questions are answered by Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib, in the light of the Hanafi school of the Ahl-e-Sunnat. Mufti Sahib is the son of Munir-e-Islam, Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ.',
+          'Our Darul Ifta is an online fatwa service. Questions are answered by Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib, in the light of the Hanafi school of the Ahl-e-Sunnat. Mufti Sahib is the son of Munir-e-Islam, Hazrat Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ. He is a Hafiz of the Holy Qur’an; he completed the Dars-e-Nizami at Jamia Nizamia Rizvia and the Takhassus fi al-Fiqh wa al-Ifta (specialisation in Islamic jurisprudence and fatwa) at Jamia Naeemia, and holds an M.Phil. and a Ph.D.',
           '',
           'How to ask:',
           `• Use the form: ${DARUL_IFTA_URL}/ask/ (one question per form, with full details), or send it to our office on WhatsApp: ${OFFICE_WHATSAPP}`,

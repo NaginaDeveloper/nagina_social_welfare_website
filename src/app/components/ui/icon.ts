@@ -38,7 +38,11 @@ export type UiIconName =
   | 'lock'
   | 'language'
   | 'share'
-  | 'link';
+  | 'link'
+  // Mufti Sahib's profile
+  | 'graduation'
+  | 'school'
+  | 'certificate';
 
 /**
  * One shared set of stroke icons (24×24 viewBox, currentColor). Size with the
@@ -291,6 +295,22 @@ export type UiIconName =
         @case ('link') {
           <path stroke-linecap="round" stroke-linejoin="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2" />
           <path stroke-linecap="round" stroke-linejoin="round" d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" />
+        }
+        @case ('graduation') {
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 11v4.6c0 1.6 2.5 3.4 5.5 3.4s5.5-1.8 5.5-3.4V11" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.5 9v5.5" />
+        }
+        @case ('school') {
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21v-9.5L12 7l7 4.5V21" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 21v-4.5h4V21M12 7V3h3.5" />
+          <circle cx="12" cy="12" r="1.6" />
+        }
+        @case ('certificate') {
+          <rect x="3" y="4" width="18" height="12.5" rx="1.8" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 8.5h10M7 11.5h5" />
+          <circle cx="16" cy="14.5" r="2.4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="m14.7 16.6-.7 4.4 2-1.1 2 1.1-.7-4.4" />
         }
         @default {
           <circle cx="12" cy="12" r="7" />

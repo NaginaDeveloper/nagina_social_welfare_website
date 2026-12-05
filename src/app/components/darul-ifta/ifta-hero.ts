@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { LanguageService } from '../../i18n/language.service';
 
 /**
  * The hero band every Darul Ifta page opens with, so the section reads as one product:
@@ -33,7 +34,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
               }
             </h1>
             @if (lead()) {
-              <p class="page-lead-on-dark" [class.mx-auto]="centered()">{{ lead() }}</p>
+              <p class="page-lead-on-dark" [class.mx-auto]="centered()" [class.!leading-loose]="i18n.isUr()">{{ lead() }}</p>
             }
             <ng-content select="[iftaHeroActions]" />
           </div>
@@ -50,6 +51,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   `,
 })
 export class IftaHero {
+  protected readonly i18n = inject(LanguageService);
   readonly eyebrow = input.required<string>();
   readonly title = input.required<string>();
   readonly lead = input('');

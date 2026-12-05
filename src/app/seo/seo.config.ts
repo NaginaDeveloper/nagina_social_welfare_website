@@ -682,11 +682,11 @@ export const DARUL_IFTA_TRACK_SEO: PageSeo = {
 export const DARUL_IFTA_MUFTI_SEO: PageSeo = {
   title: 'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib | Darul Ifta',
   description:
-    'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib, son of Munir-e-Islam Allama Munir Ahmed Yusufi رحمۃ اللہ علیہ, answers questions sent to Nagina’s Darul Ifta.',
+    'Hazrat Mufti Dr Khalil Ahmad Yousafi Sahib: Hafiz-ul-Quran, Hanafi jurist and PhD scholar, son of Munir-e-Islam. His learning, research and Darul Ifta service.',
   path: '/darul-ifta/mufti-khalil-ahmad-yousafi/',
   image: '/og/darul-ifta.png',
   keywords:
-    'Mufti Dr Khalil Ahmad Yousafi Sahib, Mufti Khalil Ahmad Yousafi, Munir-e-Islam, Allama Munir Ahmed Yusufi, Darul Ifta UK, Hanafi mufti',
+    'Mufti Dr Khalil Ahmad Yousafi Sahib, Mufti Khalil Ahmad Yousafi, Mufti Khalil Ahmad Yousufi, Munir-e-Islam, Allama Munir Ahmed Yusufi, Darul Ifta UK, Hanafi mufti, Jamia Naeemia, Naqshbandi, Islamic scholar profile',
   type: 'website',
   breadcrumb: 'Mufti Sahib',
   changefreq: 'monthly',
