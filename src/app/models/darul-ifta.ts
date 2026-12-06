@@ -206,3 +206,28 @@ export const IFTA_STATUS_STEPS: readonly IftaStatus[] = ['received', 'with_mufti
 export function iftaStepIndex(status: IftaStatus | string): number {
   return IFTA_STATUS_STEPS.indexOf(status as IftaStatus);
 }
+
+/** Published answers per page on the Darul Ifta page (a 3 × 4 grid on wide screens). */
+export const IFTA_LIST_PAGE_SIZE = 12;
+
+/**
+ * Page buttons for a pager: always the first and last page, two either side of
+ * the current one, and `null` where pages are skipped ("…").
+ * (5, 20) → [1, null, 3, 4, 5, 6, 7, null, 20].
+ */
+export function iftaPageNumbers(current: number, count: number): readonly (number | null)[] {
+  if (count <= 1) return [1];
+  const pages = new Set<number>([1, count]);
+  for (let n = current - 2; n <= current + 2; n += 1) {
+    if (n >= 1 && n <= count) pages.add(n);
+  }
+  const sorted = [...pages].sort((a, b) => a - b);
+  const out: (number | null)[] = [];
+  sorted.forEach((n, i) => {
+    const prev = sorted[i - 1];
+    if (prev !== undefined && n - prev > 1) out.push(n - prev === 2 ? n - 1 : null);
+    out.push(n);
+  });
+  return out;
+}
+
