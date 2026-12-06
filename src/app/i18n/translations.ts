@@ -1755,6 +1755,11 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'ifta.list.noMatch': 'No published answers match your search.',
   'ifta.list.clear': 'Clear search',
   'ifta.list.read': 'Read the answer',
+  'ifta.list.pages': 'Pages of published answers',
+  'ifta.list.page': 'Page',
+  'ifta.list.prev': 'Previous',
+  'ifta.list.next': 'Next',
+  'ifta.list.showing': 'Showing {from}–{to} of {total} answers',
   'ifta.disclaimer.title': 'Please note',
   'ifta.disclaimer.text':
     'This answer is based only on the information given in the question. It applies to that situation and should not be applied to other cases without asking. It is a religious answer, not legal, medical or financial advice, and it is not legally binding under UK law. For divorce, khula or other family disputes, please contact the office so the matter can be handled properly with both parties.',

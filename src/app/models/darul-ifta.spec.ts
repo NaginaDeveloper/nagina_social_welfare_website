@@ -20,6 +20,8 @@ import {
   isValidIftaWhatsapp,
   looksLikeIftaReference,
   normaliseIftaReference,
+  IFTA_LIST_PAGE_SIZE,
+  iftaPageNumbers,
 } from './darul-ifta';
 
 describe('Darul Ifta model', () => {
@@ -143,5 +145,15 @@ describe('Darul Ifta model', () => {
     expect(formatIftaDate('2026-12-04T10:00:00Z')).toBe('4 December 2026');
     expect(formatIftaDate('not a date')).toBe('');
     expect(formatIftaDate(null)).toBe('');
+  });
+
+  it('pages the published answers with first, last and nearby page buttons', () => {
+    expect(IFTA_LIST_PAGE_SIZE).toBe(12);
+    expect(iftaPageNumbers(1, 1)).toEqual([1]);
+    expect(iftaPageNumbers(1, 3)).toEqual([1, 2, 3]);
+    expect(iftaPageNumbers(1, 20)).toEqual([1, 2, 3, null, 20]);
+    expect(iftaPageNumbers(5, 20)).toEqual([1, 2, 3, 4, 5, 6, 7, null, 20]);
+    expect(iftaPageNumbers(10, 20)).toEqual([1, null, 8, 9, 10, 11, 12, null, 20]);
+    expect(iftaPageNumbers(20, 20)).toEqual([1, null, 18, 19, 20]);
   });
 });

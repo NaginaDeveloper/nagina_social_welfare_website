@@ -5,7 +5,9 @@ import { LanguageService } from '../../i18n/language.service';
 import {
   IFTA_CATEGORIES,
   fatwaHeading,
+  IFTA_LIST_PAGE_SIZE,
   fatwaMatches,
+  iftaPageNumbers,
   formatIftaDate,
   iftaCategoryKey,
   type IftaCategory,
@@ -226,7 +228,7 @@ type Rule = 'one' | 'details' | 'time' | 'duplicate' | 'privacy' | 'publish' | '
                     class="w-full rounded-full border border-mist bg-white py-3.5 pe-4 ps-12 text-base text-forest shadow-soft outline-none placeholder:text-slate-warm/60 focus:border-gold/50 focus:ring-2 focus:ring-gold/30 sm:text-sm"
                     [placeholder]="i18n.t('ifta.list.searchPlaceholder')"
                     [value]="query()"
-                    (input)="query.set($any($event.target).value)"
+                    (input)="setQuery($any($event.target).value)"
                   />
                 </label>
                 <div class="mt-4 flex flex-wrap gap-2" role="group" [attr.aria-label]="i18n.t('ifta.list.filterLabel')">
@@ -235,7 +237,7 @@ type Rule = 'one' | 'details' | 'time' | 'duplicate' | 'privacy' | 'publish' | '
                     class="pill min-h-9 border transition-colors"
                     [class]="category() === '' ? 'border-forest bg-forest text-cream' : 'border-mist bg-white text-forest hover:border-gold/50'"
                     [attr.aria-pressed]="category() === ''"
-                    (click)="category.set('')"
+                    (click)="setCategory('')"
                   >
                     {{ i18n.t('ifta.list.all') }}
                   </button>
@@ -245,7 +247,7 @@ type Rule = 'one' | 'details' | 'time' | 'duplicate' | 'privacy' | 'publish' | '
                       class="pill min-h-9 border transition-colors"
                       [class]="category() === id ? 'border-forest bg-forest text-cream' : 'border-mist bg-white text-forest hover:border-gold/50'"
                       [attr.aria-pressed]="category() === id"
-                      (click)="category.set(id)"
+                      (click)="setCategory(id)"
                     >
                       <app-icon [name]="categoryIcon(id)" size="h-3.5 w-3.5" />
                       {{ i18n.t(categoryKey(id)) }}
@@ -261,7 +263,7 @@ type Rule = 'one' | 'details' | 'time' | 'duplicate' | 'privacy' | 'publish' | '
                 </div>
               } @else {
                 <ul class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="ifta-list">
-                  @for (fatwa of visible(); track fatwa.reference) {
+                  @for (fatwa of pageItems(); track fatwa.reference) {
                     <li class="flex">
                       <a
                         [routerLink]="['/darul-ifta', fatwa.reference]"
@@ -290,6 +292,47 @@ type Rule = 'one' | 'details' | 'time' | 'duplicate' | 'privacy' | 'publish' | '
                     </li>
                   }
                 </ul>
+                @if (pageCount() > 1) {
+                  <nav class="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-between" [attr.aria-label]="i18n.t('ifta.list.pages')" data-testid="ifta-pager">
+                    <p class="text-sm text-slate-warm" aria-live="polite">{{ showing() }}</p>
+                    <div class="flex flex-wrap items-center justify-center gap-1.5">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-secondary-light disabled:cursor-not-allowed disabled:opacity-40"
+                        [disabled]="currentPage() === 1"
+                        (click)="goTo(currentPage() - 1)"
+                      >
+                        <app-icon name="arrow" size="h-3.5 w-3.5 rotate-180 rtl:rotate-0" />
+                        {{ i18n.t('ifta.list.prev') }}
+                      </button>
+                      @for (n of pageNumbers(); track $index) {
+                        @if (n === null) {
+                          <span class="px-1 text-slate-warm" aria-hidden="true">…</span>
+                        } @else {
+                          <button
+                            type="button"
+                            class="h-9 min-w-9 rounded-full border px-3 text-sm font-semibold transition-colors"
+                            [class]="n === currentPage() ? 'border-forest bg-forest text-cream' : 'border-mist bg-white text-forest hover:border-gold/50'"
+                            [attr.aria-current]="n === currentPage() ? 'page' : null"
+                            [attr.aria-label]="i18n.t('ifta.list.page') + ' ' + n"
+                            (click)="goTo(n)"
+                          >
+                            {{ n }}
+                          </button>
+                        }
+                      }
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-secondary-light disabled:cursor-not-allowed disabled:opacity-40"
+                        [disabled]="currentPage() === pageCount()"
+                        (click)="goTo(currentPage() + 1)"
+                      >
+                        {{ i18n.t('ifta.list.next') }}
+                        <app-icon name="arrow" size="h-3.5 w-3.5 rtl:-scale-x-100" />
+                      </button>
+                    </div>
+                  </nav>
+                }
               }
             }
 
@@ -378,6 +421,26 @@ export class DarulIftaPage {
     return this.fatwas().filter((f) => (!category || f.category === category) && fatwaMatches(f, query));
   });
 
+  /** 12 answers a page; search and category apply first, then paging. */
+  private readonly page = signal(1);
+  protected readonly pageCount = computed(() => Math.max(1, Math.ceil(this.visible().length / IFTA_LIST_PAGE_SIZE)));
+  protected readonly currentPage = computed(() => Math.min(this.page(), this.pageCount()));
+  protected readonly pageItems = computed(() => {
+    const start = (this.currentPage() - 1) * IFTA_LIST_PAGE_SIZE;
+    return this.visible().slice(start, start + IFTA_LIST_PAGE_SIZE);
+  });
+  protected readonly pageNumbers = computed(() => iftaPageNumbers(this.currentPage(), this.pageCount()));
+  protected readonly showing = computed(() => {
+    const total = this.visible().length;
+    const from = (this.currentPage() - 1) * IFTA_LIST_PAGE_SIZE + 1;
+    const to = Math.min(total, from + IFTA_LIST_PAGE_SIZE - 1);
+    return this.i18n
+      .t('ifta.list.showing')
+      .replace('{from}', String(from))
+      .replace('{to}', String(to))
+      .replace('{total}', String(total));
+  });
+
   constructor() {
     afterNextRender(() => void this.load());
   }
@@ -395,6 +458,22 @@ export class DarulIftaPage {
   protected clearFilters(): void {
     this.query.set('');
     this.category.set('');
+    this.page.set(1);
+  }
+
+  protected setQuery(value: string): void {
+    this.query.set(value);
+    this.page.set(1);
+  }
+
+  protected setCategory(value: IftaCategory | ''): void {
+    this.category.set(value);
+    this.page.set(1);
+  }
+
+  protected goTo(page: number): void {
+    this.page.set(Math.min(Math.max(1, page), this.pageCount()));
+    document.getElementById('published')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   protected categoryKey(category: string): string {
