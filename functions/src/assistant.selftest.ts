@@ -7,7 +7,7 @@ import {
   chooseRetrievalTier,
   type RankedAssistantChunk,
 } from './assistantRetrieval';
-import type { StoredAssistantChunk } from './assistantShared';
+import { detectQuestionLanguage, type StoredAssistantChunk } from './assistantShared';
 import {
   DARUL_IFTA_URL,
   classifyQuestion,
@@ -15,6 +15,36 @@ import {
   gentleScopeReply,
   standardDisclaimer,
 } from './assistantScope';
+
+// English questions that use Islamic terms are still English.
+for (const question of [
+  "What is the Ahl al-Sunnah belief about the Prophet's knowledge?",
+  'What is zakat on gold?',
+  'How do I pray namaz?',
+  'Is it halal to eat at KFC?',
+  "Which direction is the Ka'bah for namaz?",
+  'Which direction is the Ka\u2019bah for namaz?',
+  'Is agar agar halal?',
+  'Is the covid jab halal?',
+  'Is music haram per se?',
+  'Can I say Ya Rasool Allah in my dua?',
+  'What does the Quran say about patience and sabr?',
+  'Assalamu alaikum, how do I donate my zakat?',
+]) {
+  assert.equal(detectQuestionLanguage(question), 'en', `English: ${question}`);
+}
+// Roman Urdu and Urdu script are Urdu.
+for (const question of [
+  'Agar namaz mein sajda sahw bhool jaye to kya namaz dobara parhni hogi?',
+  'zakat kaise nikalte hain',
+  'roza ki niyat',
+  'namaz ka tareeqa batao',
+  'zakat ka nisab',
+  'mujhe darul ifta se sawal poochna hai',
+  'نماز کا طریقہ کیا ہے؟',
+]) {
+  assert.equal(detectQuestionLanguage(question), 'ur', `Urdu: ${question}`);
+}
 
 assert.equal(classifyQuestion('How do I help with funeral costs in Manchester?'), 'site_help');
 assert.equal(classifyQuestion('ڈیتھ کمیٹی کیا ہے؟'), 'site_help');
