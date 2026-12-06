@@ -12,8 +12,37 @@ export const GENERATION_MAX_OUTPUT_TOKENS = 4096;
 export const EMBEDDING_DIMENSIONS = 128;
 export const AI_REGION = 'us-central1';
 
-const ROMAN_URDU_HINT =
-  /\b(namaz|niyyah|dua|salah|salaat|wuzu|wudu|roza|ramzan|ramadan|quran|hadees|hadith|batao|bata|kya|kaise|kyun|hai|hain|allah|islam|masjid|imam|fatwa|halal|haram|fraez|faraiz|fard|sunna|sunnah|zakat|hajj|umrah|sawab|gunah|taubah|sabr|shukr|dil|dil\s*se)\b/i;
+// Roman Urdu detection. English questions often contain Islamic terms (Sunnah,
+// Quran, zakat, halal, fatwa, hadith...), so those words alone never make a
+// question Urdu. Only real Roman Urdu grammar words do. Words that are also
+// common English (to, main, par, the, mere, hay, jab, koi, agar, per se...) are
+// left out on purpose.
+const ROMAN_URDU_STRONG = new Set([
+  'kya', 'kyaa', 'kaise', 'kaisay', 'kese', 'kesay', 'kyun', 'kyon', 'kyu', 'kiun', 'kyoun',
+  'batao', 'btao', 'bataen', 'bataein', 'bataiye', 'bataye', 'bataiyen',
+  'hai', 'hain', 'hy', 'tha', 'thi', 'hoga', 'hogi', 'honge', 'hota', 'hoti', 'hote', 'hua', 'hui',
+  'chahiye', 'chahye', 'chaiye', 'chahie', 'karein', 'karo', 'kare', 'karna', 'karni', 'karne',
+  'karte', 'karta', 'karti', 'kiya', 'kiye', 'gaya', 'gayi', 'jaye', 'jaaye', 'jata', 'jati', 'jate',
+  'sakta', 'sakti', 'sakte', 'nahi', 'nahin', 'nahee', 'mujhe', 'mujhay', 'mujhko', 'mera', 'meri',
+  'hamara', 'hamari', 'humara', 'humari', 'hamein', 'humein', 'aap', 'apne', 'apni', 'apna',
+  'kaun', 'kahan', 'kitna', 'kitni', 'kitne', 'parhni', 'parhna', 'parhe', 'parhen', 'parhte',
+  'padhna', 'padhni', 'padhe', 'dobara', 'zaroori', 'zaruri', 'lekin', 'magar', 'kyunke', 'kyunki',
+  'isliye', 'iska', 'uska', 'unka', 'inka',
+]);
+const ROMAN_URDU_WEAK = new Set([
+  'ka', 'ki', 'ke', 'ko', 'mein', 'aur', 'wala', 'wali', 'wale', 'liye', 'bhi', 'kab', 'toh',
+  'kar', 'kis', 'kisi', 'kuch', 'sath', 'saath', 'baad', 'pehle', 'pehlay', 'waqt', 'tak',
+]);
+// Religious words in either spelling. One of these plus one weak word is Urdu
+// ("roza ki niyat", "zakat ka nisab"); on their own they decide nothing.
+const ROMAN_URDU_TOPIC = new Set([
+  'namaz', 'namaaz', 'roza', 'rozay', 'rozey', 'roze', 'wuzu', 'wazu', 'ramzan', 'hadees',
+  'tareeqa', 'tarika', 'tariqa', 'tareeka', 'niyat', 'niyyat', 'niyyah', 'fraez', 'faraiz', 'farz',
+  'sawab', 'gunah', 'taubah', 'tauba', 'sajda', 'sajdah', 'masla', 'masail', 'jaiz', 'najaiz',
+  'makrooh', 'khwani', 'salah', 'salaat', 'dua', 'quran', 'hadith', 'sunnah', 'sunna', 'zakat',
+  'hajj', 'umrah', 'halal', 'haram', 'fard', 'fatwa', 'allah', 'islam', 'masjid', 'imam',
+  'ramadan', 'wudu', 'sabr', 'shukr',
+]);
 
 const auth = new GoogleAuth({
   scopes: ['https://www.googleapis.com/auth/cloud-platform'],
@@ -79,7 +108,20 @@ export function detectQuestionLanguage(value: string): 'en' | 'ur' {
   if (/[\u0600-\u06FF]/.test(value)) {
     return 'ur';
   }
-  return ROMAN_URDU_HINT.test(value) ? 'ur' : 'en';
+  const words = value.toLowerCase().match(/[a-z]+(?:['\u2019][a-z]+)*/g) ?? [];
+  let weak = 0;
+  let topic = 0;
+  for (const word of words) {
+    if (ROMAN_URDU_STRONG.has(word)) {
+      return 'ur';
+    }
+    if (ROMAN_URDU_WEAK.has(word)) {
+      weak += 1;
+    } else if (ROMAN_URDU_TOPIC.has(word)) {
+      topic += 1;
+    }
+  }
+  return weak >= 2 || (weak >= 1 && topic >= 1) ? 'ur' : 'en';
 }
 
 interface GeminiPart {
