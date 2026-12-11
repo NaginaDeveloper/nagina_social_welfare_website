@@ -1220,8 +1220,9 @@ export const TRANSLATIONS_EN: Record<string, string> = {
   'apps.eyebrow': 'Our Apps',
   'apps.title': 'Manage Everything, Right from',
   'apps.titleAccent': 'Your Pocket',
-  'apps.lead': 'Purpose-built mobile apps for parents, students, teachers, administrators and collectors — available now on the Google Play Store. Each one also has a web portal for iPhone and computers.',
+  'apps.lead': 'Purpose-built mobile apps for parents, students, teachers, administrators and collectors — available now on the Google Play Store, with the Parent and Student apps also on the Apple App Store. Each one also has a web portal for computers.',
   'apps.play': 'Get it on Google Play',
+  'apps.appStore': 'Download on the App Store',
   'apps.web': 'Open the web portal',
 
 

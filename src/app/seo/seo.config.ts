@@ -380,9 +380,9 @@ export const SERMONS_SEO: PageSeo = {
 };
 
 export const APPS_SEO: PageSeo = {
-  title: 'Madrasa Apps for Parents, Students, Teachers, Admins & Collectors | Google Play',
+  title: 'Madrasa Apps for Parents, Students, Teachers, Admins & Collectors | Google Play & App Store',
   description:
-    'Purpose-built mobile apps for parents, students, teachers, administrators and collectors of Nagina Social Welfare UK, available on the Google Play Store.',
+    'Purpose-built mobile apps for parents, students, teachers, administrators and collectors of Nagina Social Welfare UK, on Google Play, with the Parent and Student apps also on the Apple App Store.',
   path: '/apps/',
   keywords: 'Nagina apps, NSW Parent Portal, NSW Student Portal, NSW Teacher Portal, NSW Admin Portal, NSW Collector Portal, Markaz Deen-e-Islam app, Islamic school app UK',
   type: 'website',
