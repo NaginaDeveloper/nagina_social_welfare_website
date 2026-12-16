@@ -416,11 +416,11 @@ export const EVENTS_SEO: PageSeo = {
 };
 
 export const ZAKAT_SEO: PageSeo = {
-  title: 'Zakat Calculator UK | Gold, Silver & Nisab',
+  title: 'Zakat Calculator UK | Gold in Tola & Grams, Silver & Cash',
   description:
-    'Zakat calculator for UK Muslims: 2.5%, gold and silver jewellery, nisab, tola and grams. Then give your zakat to Nagina Social Welfare UK (charity 1196514).',
+    'Calculate Zakat in pounds on gold, silver and savings. Check nisab, compare 1 and 10 tola of gold and donate Zakat in the UK with Nagina Social Welfare.',
   path: '/zakat/',
-  keywords: 'zakat calculator UK, nisab, gold jewellery zakat, silver nisab, Nagina Social Welfare',
+  keywords: 'Zakat calculator UK, gold Zakat calculator, Zakat on 1 tola gold, silver nisab, donate Zakat UK, Nagina Social Welfare',
   type: 'website',
   breadcrumb: 'Zakat Calculator',
   changefreq: 'weekly',

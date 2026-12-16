@@ -1,4 +1,4 @@
-<section id="zakat" class="relative overflow-hidden bg-cream py-20 sm:py-32">
+<section id="zakat" class="relative overflow-hidden bg-cream py-14 sm:py-20">
   <div class="geo-pattern absolute inset-0 opacity-20" aria-hidden="true"></div>
 
   <div class="relative site-wrap">
@@ -13,61 +13,82 @@
       <h1 class="page-title">
         {{ i18n.t('zakat.title') }}
       </h1>
-      <p class="page-lead">
+      <p class="page-lead mx-auto">
         {{ i18n.t('zakat.lead') }}
       </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <a class="btn btn-primary" routerLink="/zakat" fragment="zakat-form">
+          {{ i18n.t('zakat.start') }} <span aria-hidden="true">↓</span>
+        </a>
+        <a class="btn btn-secondary-light" routerLink="/donate" [queryParams]="{ fund: 'zakat' }">
+          {{ i18n.t('zakat.donateUK') }}
+        </a>
+      </div>
     </div>
 
-    <div class="mx-auto mt-10 grid gap-4 sm:mt-12 sm:grid-cols-3">
-      <div class="rounded-[1.5rem] border border-mist bg-white p-5 shadow-soft">
+    <section
+      class="mt-8 rounded-[1.5rem] border border-mist bg-white p-5 shadow-soft sm:px-7 sm:py-6"
+      aria-labelledby="one-tola-gold"
+    >
+      <h2 id="one-tola-gold" class="font-display text-xl font-bold text-forest sm:text-2xl">
+        {{ i18n.t('zakat.oneTolaQuestion') }}
+      </h2>
+      <p class="mt-2 leading-relaxed text-forest">{{ i18n.t('zakat.oneTolaAnswer') }}</p>
+      <p class="mt-2 text-sm leading-relaxed text-slate-warm">{{ i18n.t('zakat.mixedWealth') }}</p>
+      <a class="mt-3 inline-block text-sm font-semibold text-forest underline underline-offset-4"
+        routerLink="/zakat" fragment="gold-zakat-example">
+        {{ i18n.t('zakat.compareExamples') }}
+      </a>
+    </section>
+
+    <div class="mx-auto mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      <div class="rounded-[1.5rem] border border-mist bg-white p-4 shadow-soft sm:p-5">
         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
           {{ i18n.t('zakat.goldNisab') }}
         </p>
-        <p class="mt-2 font-display text-2xl font-bold text-forest">
-          {{ gbp(result().goldNisabGbp) }}
+        <p class="mt-2 font-display text-xl font-bold text-forest sm:text-2xl">
+          <span data-nosnippet dir="ltr">{{ gbp(result().goldNisabGbp) }}</span>
         </p>
         <p class="mt-1 text-sm text-slate-warm">
           {{ goldNisabTola }} {{ i18n.t('zakat.tola') }} · {{ grams(goldNisabGrams) }}g
         </p>
       </div>
-      <div class="rounded-[1.5rem] border border-mist bg-white p-5 shadow-soft">
+      <div class="rounded-[1.5rem] border border-mist bg-white p-4 shadow-soft sm:p-5">
         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
           {{ i18n.t('zakat.silverNisab') }}
         </p>
-        <p class="mt-2 font-display text-2xl font-bold text-forest">
-          {{ gbp(result().silverNisabGbp) }}
+        <p class="mt-2 font-display text-xl font-bold text-forest sm:text-2xl">
+          <span data-nosnippet dir="ltr">{{ gbp(result().silverNisabGbp) }}</span>
         </p>
         <p class="mt-1 text-sm text-slate-warm">
           {{ silverNisabTola }} {{ i18n.t('zakat.tola') }} · {{ grams(silverNisabGrams) }}g
         </p>
       </div>
-      <div class="rounded-[1.5rem] border border-gold/30 bg-gold/10 p-5 shadow-soft">
+      <div data-nosnippet class="col-span-2 rounded-[1.5rem] border border-gold/30 bg-gold/10 p-4 shadow-soft sm:col-span-1 sm:p-5">
         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
           {{ i18n.t('zakat.spotPrices') }}
         </p>
         <p class="mt-2 text-sm font-semibold text-forest">
-          {{ i18n.t('zakat.goldPrice') }} {{ gbp(metals.prices().goldGbpPerGram) }}/g
+          {{ i18n.t('zakat.goldPrice') }} <bdi dir="ltr">{{ gbp(metals.prices().goldGbpPerGram) }}/g</bdi>
         </p>
         <p class="mt-1 text-sm font-semibold text-forest">
-          {{ i18n.t('zakat.silverPrice') }} {{ gbp(metals.prices().silverGbpPerGram) }}/g
+          {{ i18n.t('zakat.silverPrice') }} <bdi dir="ltr">{{ gbp(metals.prices().silverGbpPerGram) }}/g</bdi>
         </p>
         <p class="mt-2 text-xs text-slate-warm">
-          @if (metals.loading()) {
-            {{ i18n.t('zakat.pricesLoading') }}
-          } @else if (metals.isLive()) {
-            {{ i18n.t('zakat.pricesLive') }} · {{ priceDate() }}
-          } @else {
-            {{ i18n.t('zakat.pricesFallback') }}
-          }
+          {{ i18n.t(metals.isLive() ? 'zakat.pricesLive' : 'zakat.pricesFallback') }}
+          <time [attr.datetime]="metals.prices().updatedAt">{{ priceDate() }}</time>
+          @if (metals.loading()) { {{ i18n.t('zakat.pricesLoading') }} }
+          @else if (!metals.isLive()) { {{ i18n.t('zakat.checkPrices') }} }
         </p>
       </div>
     </div>
 
-    <div
-      class="mx-auto mt-8 grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8"
+    <div id="zakat-form" tabindex="-1"
+      class="mx-auto mt-8 grid scroll-mt-28 items-start gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8"
       [attr.dir]="i18n.isUr() ? 'rtl' : null"
     >
-      <div class="space-y-5">
+      <div class="min-w-0 space-y-5">
+        <h2 class="font-display text-2xl font-bold text-forest">{{ i18n.t('zakat.assetsTitle') }}</h2>
         <label
           class="flex cursor-pointer items-start gap-3 rounded-[1.5rem] border border-mist bg-white p-5 shadow-soft"
         >
@@ -100,19 +121,19 @@
           </label>
         </fieldset>
 
-        <fieldset class="rounded-[1.5rem] border border-mist bg-white p-5 shadow-soft sm:p-7">
+        <fieldset class="min-w-0 rounded-[1.5rem] border border-mist bg-white p-5 shadow-soft sm:p-7">
           <legend class="font-display text-xl font-bold text-forest">{{ i18n.t('zakat.gold') }}</legend>
           <p class="mt-1 text-sm leading-relaxed text-slate-warm">{{ i18n.t('zakat.goldHint') }}</p>
           <div class="mt-4 space-y-3">
             @for (row of goldItems(); track row.id) {
-              <div class="grid gap-3 rounded-2xl bg-sand/40 p-3 sm:grid-cols-[1fr_7rem_6.5rem_auto]">
+              <div class="grid gap-3 rounded-2xl bg-sand/40 p-3 sm:grid-cols-[minmax(0,1fr)_7rem_6.5rem_auto]">
                 <label class="text-sm font-medium text-slate-warm">
                   {{ i18n.t('zakat.weight') }}
                   <input
                     type="number"
                     inputmode="decimal"
                     min="0"
-                    step="0.01"
+                    step="0.001"
                     class="mt-2 w-full rounded-2xl border border-mist bg-white px-3 py-2.5 text-base font-semibold text-forest outline-none focus:border-gold/50"
                     [ngModel]="row.weight"
                     (ngModelChange)="setGold(row.id, { weight: $event })"
@@ -160,19 +181,19 @@
           </button>
         </fieldset>
 
-        <fieldset class="rounded-[1.5rem] border border-mist bg-white p-5 shadow-soft sm:p-7">
+        <fieldset class="min-w-0 rounded-[1.5rem] border border-mist bg-white p-5 shadow-soft sm:p-7">
           <legend class="font-display text-xl font-bold text-forest">{{ i18n.t('zakat.silver') }}</legend>
           <p class="mt-1 text-sm leading-relaxed text-slate-warm">{{ i18n.t('zakat.silverHint') }}</p>
           <div class="mt-4 space-y-3">
             @for (row of silverItems(); track row.id) {
-              <div class="grid gap-3 rounded-2xl bg-sand/40 p-3 sm:grid-cols-[1fr_7rem_7.5rem_auto]">
+              <div class="grid gap-3 rounded-2xl bg-sand/40 p-3 sm:grid-cols-[minmax(0,1fr)_7rem_7.5rem_auto]">
                 <label class="text-sm font-medium text-slate-warm">
                   {{ i18n.t('zakat.weight') }}
                   <input
                     type="number"
                     inputmode="decimal"
                     min="0"
-                    step="0.01"
+                    step="0.001"
                     class="mt-2 w-full rounded-2xl border border-mist bg-white px-3 py-2.5 text-base font-semibold text-forest outline-none focus:border-gold/50"
                     [ngModel]="row.weight"
                     (ngModelChange)="setSilver(row.id, { weight: $event })"
@@ -279,18 +300,21 @@
         <div
           class="rounded-[1.5rem] bg-gradient-to-br from-forest via-emerald to-forest-800 p-6 text-cream shadow-portal sm:p-8"
           aria-live="polite"
+          data-nosnippet
         >
-          <p class="eyebrow-on-dark">
+          <h2 class="eyebrow-on-dark">
             {{ i18n.t('zakat.due') }}
-          </p>
+          </h2>
           <p class="mt-3 font-display text-4xl font-bold">
-            {{ gbp(result().zakatDueGbp) }}
+            <bdi dir="ltr">{{ gbp(result().zakatDueGbp) }}</bdi>
           </p>
           <p class="mt-2 text-sm text-cream/75">
             {{ i18n.t('zakat.rateLine').replace('{n}', '' + zakatPercent) }}
           </p>
 
-          @if (!result().aboveNisab) {
+          @if (!result().assetsGbp) {
+            <p class="mt-4 text-sm text-cream/85">{{ i18n.t('zakat.emptyEstimate') }}</p>
+          } @else if (!result().aboveNisab) {
             <p class="mt-4 rounded-2xl bg-white/10 px-4 py-3 text-sm text-cream/85">
               {{ i18n.t('zakat.belowNisab') }}
             </p>
@@ -351,10 +375,10 @@
           >
             {{ i18n.t('zakat.reset') }}
           </button>
-          <p class="mt-4 text-xs leading-relaxed text-cream/55">
+          <p class="mt-4 text-xs leading-relaxed text-cream/85">
             {{ i18n.t('zakat.payNote') }}
-            <a routerLink="/donate" class="font-semibold text-gold-300 underline decoration-gold/40 underline-offset-2">
-              {{ i18n.t('nav.donate') }}
+            <a routerLink="/donate" [queryParams]="{ fund: 'zakat' }" class="font-semibold text-gold-300 underline decoration-gold/40 underline-offset-2">
+              {{ i18n.t('zakat.chooseAmount') }}
             </a>
           </p>
         </div>
@@ -362,15 +386,51 @@
     </div>
 
     <section
-      class="mx-auto mt-10 rounded-[1.5rem] border border-mist bg-white p-6 shadow-soft sm:p-8"
+      class="mx-auto mt-10 scroll-mt-28 rounded-[1.5rem] border border-mist bg-white p-4 shadow-soft sm:p-8"
+      id="gold-zakat-example" tabindex="-1"
       [attr.dir]="i18n.isUr() ? 'rtl' : null"
-      aria-labelledby="gold-zakat-example"
+      aria-labelledby="gold-examples-title"
     >
-      <h2 id="gold-zakat-example" class="font-display text-2xl font-bold text-forest">
+      <h2 id="gold-examples-title" class="font-display text-2xl font-bold text-forest">
         {{ i18n.t('zakat.goldExampleTitle') }}
       </h2>
-      <p class="mt-4 text-sm leading-relaxed text-slate-warm">{{ i18n.t('zakat.goldExampleInputs') }}</p>
-      <p class="mt-3 text-sm leading-relaxed text-slate-warm">{{ i18n.t('zakat.goldExampleResult') }}</p>
+      <p class="mt-3 text-sm leading-relaxed text-slate-warm" id="gold-example-assumptions">
+        {{ i18n.t('zakat.goldExampleInputs')
+          .replace('{gold}', gbp(exampleRates.goldGbpPerGram))
+          .replace('{silver}', gbp(exampleRates.silverGbpPerGram)) }}
+      </p>
+      <div class="mt-5 overflow-x-auto rounded-xl border border-mist" tabindex="0" role="region" aria-labelledby="gold-examples-title">
+        <table class="w-full text-end text-xs tabular-nums text-forest sm:text-base"
+          aria-labelledby="gold-examples-title" aria-describedby="gold-example-assumptions">
+          <thead class="bg-forest text-cream">
+            <tr>
+              <th scope="col" class="px-2 py-3 text-start sm:px-5">{{ i18n.t('zakat.goldPrice') }}</th>
+              <th scope="col" class="px-2 py-3 text-end sm:px-5">{{ i18n.t('zakat.savings') }}</th>
+              <th scope="col" class="px-2 py-3 text-end sm:px-5">{{ i18n.t('zakat.net') }}</th>
+              <th scope="col" class="px-2 py-3 text-end sm:px-5">{{ i18n.t('zakat.exampleDue') }}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-mist">
+            @for (example of goldExamples; track $index) {
+              <tr class="even:bg-sand/50">
+                <th scope="row" class="px-2 py-3 text-start font-semibold sm:px-5">
+                  <span class="whitespace-nowrap">{{ example.tola }} {{ i18n.t('zakat.tola') }}</span>
+                  <bdi dir="ltr" class="block text-xs text-slate-warm">{{ example.karat }}ct</bdi>
+                </th>
+                <td class="px-2 py-3 sm:px-5"><bdi dir="ltr">{{ gbp(example.result.cashGbp) }}</bdi></td>
+                <td class="px-2 py-3 sm:px-5"><bdi dir="ltr">{{ gbp(example.result.netGbp) }}</bdi></td>
+                <td class="px-2 py-3 font-bold sm:px-5"><bdi dir="ltr">{{ gbp(example.result.zakatDueGbp) }}</bdi></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <h3 class="mt-5 font-display text-lg font-bold text-forest">{{ i18n.t('zakat.tenTolaQuestion') }}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-warm">{{ i18n.t('zakat.goldExampleResult') }}</p>
+      <a class="mt-4 inline-block text-sm font-semibold text-forest underline underline-offset-4"
+        routerLink="/zakat" fragment="zakat-form">
+        {{ i18n.t('zakat.useCalculator') }}
+      </a>
     </section>
 
     <div
@@ -401,6 +461,14 @@
             {{ i18n.t('zakat.rule5') }}
           </li>
         </ul>
+        <p class="mt-5 text-sm text-slate-warm">
+          <span class="mb-1 block">{{ i18n.t('zakat.guidance') }}</span>
+          <a class="font-semibold text-forest underline underline-offset-4"
+            href="https://nzf.org.uk/knowledge/is-zakat-paid-on-individual-wealth-or-assets/">{{ i18n.t('zakat.nisabGuide') }}</a>
+          ·
+          <a class="font-semibold text-forest underline underline-offset-4"
+            href="https://nzf.org.uk/knowledge/zakat-on-gold-silver-jewellery/">{{ i18n.t('zakat.jewelleryGuide') }}</a>
+        </p>
       </div>
       <div class="rounded-[1.5rem] border border-mist bg-white p-6 shadow-soft sm:p-8">
         <h2 class="font-display text-2xl font-bold text-forest">{{ i18n.t('zakat.excludeTitle') }}</h2>

@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { LanguageService } from '../../i18n/language.service';
@@ -42,25 +42,86 @@ function newSilverRow(): SilverRow {
   return { id: nextRowId++, weight: '', unit: 'g', purity: 999 };
 }
 
+// Keep worked examples reproducible as market prices and visitors' inputs change.
+const EXAMPLE_RATES = { goldGbpPerGram: 80, silverGbpPerGram: 1 };
+
+function goldExample(tola: number, karat: GoldKarat, cashGbp = 0) {
+  const result = calculateZakat({
+    ...EXAMPLE_RATES,
+    gold: [{ weight: tola, unit: 'tola', karat }],
+    cashGbp,
+    silver: [],
+    businessGbp: 0,
+    investmentsGbp: 0,
+    receivablesGbp: 0,
+    debtsGbp: 0,
+    hawlComplete: true,
+  });
+  return { tola, karat, result };
+}
+
 @Component({
   selector: 'app-zakat-calculator',
   imports: [FormsModule, RouterLink, RelatedPages],
   templateUrl: './zakat-calculator.html',
 })
-export class ZakatCalculator implements OnInit {
+export class ZakatCalculator {
   protected readonly i18n = inject(LanguageService);
   protected readonly metals = inject(MetalPricesService);
   private readonly router = inject(Router);
-  private readonly zone = inject(NgZone);
 
   protected readonly related = [
-    { path: '/zakat/what-is-zakat', label: 'What Is Zakat?', hint: 'UK guide' },
-    { path: '/zakat/rules', label: 'Zakat Rules', hint: 'Assets, nisab and FAQs' },
-    { path: '/donate', label: 'Donate', hint: 'Give your calculated Zakat' },
-    { path: '/work', label: 'Our Work', hint: 'How gifts are used' },
-    { path: '/impact', label: 'Impact', hint: 'Approved programme evidence' },
-    { path: '/contact', label: 'Contact', hint: 'Questions about giving' },
+    {
+      path: '/zakat/what-is-zakat',
+      label: 'What is Zakat?',
+      labelUr: 'زکوٰۃ کیا ہے؟',
+      hint: 'Who can receive Zakat',
+      hintUr: 'زکوٰۃ کے مستحق افراد',
+    },
+    {
+      path: '/zakat/rules',
+      label: 'UK Zakat rules',
+      labelUr: 'زکوٰۃ کے مسائل',
+      hint: 'Nisab, assets and debts',
+      hintUr: 'نصاب، اثاثے اور قرض',
+    },
+    {
+      path: '/donate',
+      label: 'Donate to Nagina',
+      labelUr: 'نگینہ کو عطیہ دیں',
+      hint: 'Zakat, Sadaqah, Lillah and Fitrana',
+      hintUr: 'زکوٰۃ، صدقہ، للہ اور فطرانہ',
+    },
+    {
+      path: '/work',
+      label: 'Our work',
+      labelUr: 'ہمارا کام',
+      hint: 'How gifts are used',
+      hintUr: 'عطیات کا استعمال',
+    },
+    {
+      path: '/impact',
+      label: 'Impact',
+      labelUr: 'ہمارے کام کے نتائج',
+      hint: 'Programme updates',
+      hintUr: 'منصوبوں کی پیش رفت',
+    },
+    {
+      path: '/contact',
+      label: 'Contact',
+      labelUr: 'رابطہ',
+      hint: 'Questions about giving',
+      hintUr: 'عطیات سے متعلق سوالات',
+    },
   ] as const;
+
+  protected readonly exampleRates = EXAMPLE_RATES;
+  protected readonly goldExamples = [
+    goldExample(1, 24),
+    goldExample(1, 24, 1000),
+    goldExample(10, 24),
+    goldExample(10, 22),
+  ];
 
   protected readonly goldKarats = GOLD_KARATS;
   protected readonly goldNisabTola = GOLD_NISAB_TOLA;
@@ -102,10 +163,9 @@ export class ZakatCalculator implements OnInit {
     }),
   );
 
-  ngOnInit(): void {
-    this.zone.runOutsideAngular(() => {
-      void this.metals.load();
-    });
+  constructor() {
+    // Prerender the dated reference rates. Only a visitor's browser can refresh them.
+    afterNextRender(() => void this.metals.load());
   }
 
   protected gbp(value: number): string {
@@ -128,6 +188,7 @@ export class ZakatCalculator implements OnInit {
       return raw;
     }
     return new Date(parsed).toLocaleDateString(this.i18n.isUr() ? 'ur-PK' : 'en-GB', {
+      timeZone: 'Europe/London',
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -135,7 +196,9 @@ export class ZakatCalculator implements OnInit {
   }
 
   protected setGold(id: number, patch: Partial<Omit<GoldRow, 'id'>>): void {
-    this.goldItems.update((rows) => rows.map((row) => (row.id === id ? { ...row, ...patch } : row)));
+    this.goldItems.update((rows) =>
+      rows.map((row) => (row.id === id ? { ...row, ...patch } : row)),
+    );
   }
 
   protected setGoldKarat(id: number, value: string | number): void {
