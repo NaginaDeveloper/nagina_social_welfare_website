@@ -1,7 +1,18 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import {
+  DOCUMENT,
+  Injectable,
+  OnDestroy,
+  PLATFORM_ID,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { londonDateString } from '../config/upcoming-events.config';
 import type {
+  AlAdhanDayData,
   AlAdhanTimingsResponse,
   DayTimings,
   PrayerName,
@@ -18,18 +29,21 @@ const SCHOOL = 1;
 const PRAYER_ORDER: readonly PrayerName[] = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
 @Injectable({ providedIn: 'root' })
-export class PrayerTimesService {
+export class PrayerTimesService implements OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly place = inject(PrayerPlaceService);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly document = inject(DOCUMENT);
   private readonly todaySignal = signal<DayTimings | null>(null);
-  private readonly loadedForSignal = signal<string | null>(null);
-  private inflight: Promise<void> | null = null;
+  private loadedFor: string | null = null;
+  private inflight: { date: string; promise: Promise<void> } | null = null;
+  private requestId = 0;
   private readonly loadingSignal = signal(false);
   private readonly errorSignal = signal<string | null>(null);
   private readonly nowSignal = signal(Date.now());
   private readonly loadedSignal = signal(false);
 
-  private clockId: ReturnType<typeof setInterval> | null = null;
+  private clockId: ReturnType<typeof setTimeout> | null = null;
 
   readonly today = this.todaySignal.asReadonly();
   readonly loading = this.loadingSignal.asReadonly();
@@ -46,42 +60,69 @@ export class PrayerTimesService {
 
   readonly sunrise = computed(() => this.todaySignal()?.sunrise ?? '');
 
-  readonly dateInfo = computed(() => this.todaySignal()?.date ?? null);
+  private readonly londonDate = computed(() => londonDateString(new Date(this.nowSignal())));
+  readonly londonMonth = computed(() => this.londonDate().slice(0, 7));
+  // Static HTML can publish a dated calendar, but must never mark the build day as today.
+  readonly todayKey = computed(() => (this.browser ? this.londonDate() : null));
 
-  /**
-   * Prayer whose window contains "now" (begins inclusive, ends exclusive).
-   * Null before Fajr or in the gap after Isha ends (until next Fajr).
-   */
+  async fetchMonth(monthKey: string) {
+    const place = await this.place.resolve();
+    const [year, month] = monthKey.split('-');
+    const url = this.timingsUrl(`calendar/${year}/${month}`, place);
+    const response = await firstValueFrom(
+      this.http.get<{ data: AlAdhanDayData[] }>(url, { timeout: 10000 }),
+    );
+    const daysInMonth = new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
+    if (response.data.length !== daysInMonth) throw new Error('Incomplete prayer calendar.');
+    return response.data.map(({ timings, date }, index) => {
+      const iso = `${monthKey}-${String(index + 1).padStart(2, '0')}`;
+      if (date.gregorian.date !== apiDate(iso)) throw new Error('Unexpected prayer calendar date.');
+      return {
+        date: iso,
+        timestamp: Date.parse(iso),
+        day: index + 1,
+        times: [
+          timings.Fajr,
+          timings.Sunrise,
+          timings.Dhuhr,
+          timings.Asr,
+          timings.Maghrib,
+          timings.Isha,
+        ].map(stripTimezoneSuffix),
+      };
+    });
+  }
+
+  /** Prayer whose window contains "now" (begins inclusive, ends exclusive). */
   readonly currentPrayer = computed<PrayerName | null>(() => {
     const day = this.todaySignal();
     if (!day) return null;
     const minutes = this.londonMinutes(this.nowSignal());
+    // After midnight the preceding Isha ends at today's Fajr, not tomorrow's.
+    if (minutes < parseHm(day.begins.Fajr)) return 'Isha';
     for (const slot of day.slots) {
       const start = parseHm(slot.begins);
-      const end = this.endMinutes(slot, day);
-      if (start <= end) {
-        if (minutes >= start && minutes < end) return slot.name;
-      } else {
-        // Window crosses midnight (Isha → next Fajr)
-        if (minutes >= start || minutes < end) return slot.name;
-      }
+      if (minutes >= start && (slot.name === 'Isha' || minutes < parseHm(slot.ends)))
+        return slot.name;
     }
     return null;
   });
 
   /** Next prayer whose begins is still ahead today, else tomorrow's Fajr. */
-  readonly nextPrayer = computed<{ name: PrayerName; begins: string; isTomorrow: boolean } | null>(() => {
-    const day = this.todaySignal();
-    if (!day) return null;
-    const minutes = this.londonMinutes(this.nowSignal());
-    for (const name of PRAYER_ORDER) {
-      const begins = day.begins[name];
-      if (parseHm(begins) > minutes) {
-        return { name, begins, isTomorrow: false };
+  readonly nextPrayer = computed<{ name: PrayerName; begins: string; isTomorrow: boolean } | null>(
+    () => {
+      const day = this.todaySignal();
+      if (!day) return null;
+      const minutes = this.londonMinutes(this.nowSignal());
+      for (const name of PRAYER_ORDER) {
+        const begins = day.begins[name];
+        if (parseHm(begins) > minutes) {
+          return { name, begins, isTomorrow: false };
+        }
       }
-    }
-    return { name: 'Fajr', begins: day.nextFajr, isTomorrow: true };
-  });
+      return { name: 'Fajr', begins: day.nextFajr, isTomorrow: true };
+    },
+  );
 
   /** Human countdown to the next prayer begins (e.g. "1h 12m"). */
   readonly countdown = computed(() => {
@@ -102,16 +143,19 @@ export class PrayerTimesService {
     const name = this.currentPrayer();
     const day = this.todaySignal();
     if (!name || !day) return null;
-    return day.slots.find((s) => s.name === name) ?? null;
+    const slot = day.slots.find((s) => s.name === name);
+    if (slot?.name === 'Isha' && this.nextPrayer()?.isTomorrow === false) {
+      return { ...slot, ends: day.begins.Fajr };
+    }
+    return slot ?? null;
   });
 
   /** Countdown until the current prayer window ends (empty if none). */
   readonly endsCountdown = computed(() => {
     const slot = this.currentSlot();
-    const day = this.todaySignal();
-    if (!slot || !day) return '';
+    if (!slot) return '';
     const nowMin = this.londonMinutes(this.nowSignal());
-    let end = this.endMinutes(slot, day);
+    let end = parseHm(slot.ends);
     if (end <= nowMin) end += 24 * 60;
     return formatDuration(Math.max(0, end - nowMin));
   });
@@ -141,73 +185,106 @@ export class PrayerTimesService {
   });
 
   load(): Promise<void> {
-    this.inflight ??= this.fetchToday().finally(() => (this.inflight = null));
-    return this.inflight;
+    if (!this.browser) return Promise.resolve();
+    if (this.clockId === null) {
+      this.document.addEventListener('visibilitychange', this.onVisibilityChange);
+      this.scheduleTick();
+    }
+    this.nowSignal.set(Date.now());
+    const today = this.londonDate();
+    if (this.inflight?.date === today) return this.inflight.promise;
+    if (this.loadedFor === `${this.placeCampusId()}/${today}`) return Promise.resolve();
+    const promise = this.fetchToday(today, ++this.requestId);
+    this.inflight = { date: today, promise };
+    return promise;
   }
 
   /** Switch to another madrasa's town and reload today's times. */
   async selectPlace(campusId: string): Promise<void> {
     if (campusId === this.placeCampusId()) return;
-    await this.inflight;
     this.place.select(campusId);
-    this.todaySignal.set(null);
+    this.inflight = null;
     await this.load();
   }
 
-  private async fetchToday(): Promise<void> {
-    if (this.todaySignal() && !this.errorSignal() && this.loadedForSignal() === this.placeCampusId()) {
-      return;
-    }
+  private async fetchToday(today: string, requestId: number): Promise<void> {
+    this.loadedFor = null;
+    this.todaySignal.set(null);
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
     try {
       const place = await this.place.resolve();
-      const todayDate = this.londonDateParts(Date.now());
-      const tomorrowDate = this.londonDateParts(Date.now() + 24 * 60 * 60 * 1000);
-
+      if (requestId !== this.requestId) return;
+      // Advance the London calendar day even on 23- and 25-hour clock-change days.
+      const tomorrow = new Date(`${today}T00:00:00Z`);
+      tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
       const [todayRes, tomorrowRes] = await Promise.all([
-        this.fetchDay(todayDate, place),
-        this.fetchDay(tomorrowDate, place),
+        this.fetchDay(today, place),
+        this.fetchDay(tomorrow.toISOString().slice(0, 10), place),
       ]);
 
+      if (requestId !== this.requestId) return;
       const nextFajr = stripTimezoneSuffix(tomorrowRes.data.timings.Fajr);
       this.todaySignal.set(this.normalize(todayRes, nextFajr));
-      this.loadedForSignal.set(place.campusId);
-      this.loadedSignal.set(true);
-      this.startClock();
+      this.loadedFor = `${place.campusId}/${today}`;
     } catch (err) {
+      if (requestId !== this.requestId) return;
       this.errorSignal.set('Unable to load prayer times right now.');
-      this.loadedSignal.set(true);
       console.error(err);
     } finally {
-      this.loadingSignal.set(false);
+      if (requestId === this.requestId) {
+        this.inflight = null;
+        this.loadingSignal.set(false);
+        this.loadedSignal.set(true);
+      }
     }
   }
 
-  /** Stop the live clock (tests / teardown). */
-  stopClock(): void {
-    if (this.clockId != null) {
-      clearInterval(this.clockId);
-      this.clockId = null;
-    }
+  // The header also uses this clock after the prayer page is closed.
+  ngOnDestroy(): void {
+    if (this.clockId !== null) clearTimeout(this.clockId);
+    this.document.removeEventListener('visibilitychange', this.onVisibilityChange);
   }
 
-  private startClock(): void {
-    this.stopClock();
+  private readonly onVisibilityChange = () => {
+    if (!this.document.hidden) this.tick();
+  };
+
+  private scheduleTick(): void {
+    this.clockId = setTimeout(
+      () => {
+        this.tick();
+        this.scheduleTick();
+      },
+      60000 - (Date.now() % 60000),
+    );
+  }
+
+  private tick(): void {
+    const previous = this.londonDate();
     this.nowSignal.set(Date.now());
-    this.clockId = setInterval(() => this.nowSignal.set(Date.now()), 30_000);
+    if (previous !== this.londonDate()) void this.load();
   }
 
-  private fetchDay(parts: { day: string; month: string; year: string }, place: PrayerPlace) {
-    const date = `${parts.day}-${parts.month}-${parts.year}`;
-    const url =
-      `https://api.aladhan.com/v1/timings/${date}` +
+  private async fetchDay(iso: string, place: PrayerPlace) {
+    const date = apiDate(iso);
+    const url = this.timingsUrl(`timings/${date}`, place);
+    const response = await firstValueFrom(
+      this.http.get<AlAdhanTimingsResponse>(url, { timeout: 10000 }),
+    );
+    if (response.data.date.gregorian.date !== date) throw new Error('Unexpected prayer date.');
+    return response;
+  }
+
+  private timingsUrl(path: string, place: PrayerPlace): string {
+    return (
+      `https://api.aladhan.com/v1/${path}` +
       `?latitude=${place.latitude}` +
       `&longitude=${place.longitude}` +
       `&method=${METHOD}` +
       `&school=${SCHOOL}` +
-      `&timezonestring=${encodeURIComponent(PRAYER_TIMEZONE)}`;
-    return firstValueFrom(this.http.get<AlAdhanTimingsResponse>(url));
+      `&timezonestring=${encodeURIComponent(PRAYER_TIMEZONE)}`
+    );
   }
 
   private normalize(res: AlAdhanTimingsResponse, nextFajr: string): DayTimings {
@@ -252,11 +329,6 @@ export class PrayerTimesService {
     };
   }
 
-  private endMinutes(slot: PrayerSlot, day: DayTimings): number {
-    if (slot.name === 'Isha') return parseHm(day.nextFajr);
-    return parseHm(slot.ends);
-  }
-
   /** Minutes since local midnight in Europe/London. */
   private londonMinutes(epochMs: number): number {
     const parts = new Intl.DateTimeFormat('en-GB', {
@@ -269,20 +341,10 @@ export class PrayerTimesService {
     const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
     return hour * 60 + minute;
   }
+}
 
-  private londonDateParts(epochMs: number): { day: string; month: string; year: string } {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: PRAYER_TIMEZONE,
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    }).formatToParts(new Date(epochMs));
-    return {
-      day: parts.find((p) => p.type === 'day')?.value ?? '01',
-      month: parts.find((p) => p.type === 'month')?.value ?? '01',
-      year: parts.find((p) => p.type === 'year')?.value ?? '2026',
-    };
-  }
+function apiDate(iso: string): string {
+  return iso.split('-').reverse().join('-');
 }
 
 /** Strip " (BST)" / " (GMT)" suffixes from AlAdhan time strings. */

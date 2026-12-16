@@ -1,13 +1,12 @@
 import { NgClass } from '@angular/common';
-import { Component, OnDestroy, OnInit, computed, inject } from '@angular/core';
-import { PrayerTimesService } from '../../services/prayer-times.service';
+import { Component, OnInit, computed, inject, resource } from '@angular/core';
+import { PRAYER_TIMEZONE, PrayerTimesService } from '../../services/prayer-times.service';
 import type { PrayerName } from '../../models/prayer-time';
 import { campusTown, type Campus } from '../../models/campus';
 import { Qibla } from '../qibla/qibla';
 import { LanguageService } from '../../i18n/language.service';
 import { RelatedPages, type RelatedPageLink } from '../related-pages/related-pages';
 import { ContentReviewNote } from '../content-review-note/content-review-note';
-import { CONTENT_REVIEW } from '../../config/content-review.config';
 import { centrePath } from '../../config/centre-pages.config';
 
 @Component({
@@ -15,13 +14,49 @@ import { centrePath } from '../../config/centre-pages.config';
   imports: [NgClass, Qibla, RelatedPages, ContentReviewNote],
   templateUrl: './prayer-times.html',
 })
-export class PrayerTimes implements OnInit, OnDestroy {
+export class PrayerTimes implements OnInit {
   protected readonly prayer = inject(PrayerTimesService);
   protected readonly i18n = inject(LanguageService);
-  protected readonly lastChecked = CONTENT_REVIEW['namaz']?.lastChecked ?? '';
+  private readonly locale = computed(() => (this.i18n.isUr() ? 'ur-PK' : 'en-GB'));
+
+  protected readonly monthlyTimings = resource({
+    params: () => {
+      const campusId = this.prayer.placeCampusId();
+      return campusId ? { campusId, month: this.prayer.londonMonth() } : undefined;
+    },
+    loader: ({ params }) => this.prayer.fetchMonth(params.month),
+  });
+
+  protected readonly todayLabel = computed(() => {
+    const date = this.prayer.todayKey();
+    return date
+      ? new Intl.DateTimeFormat(this.locale(), {
+          dateStyle: 'full',
+          timeZone: PRAYER_TIMEZONE,
+        }).format(Date.parse(date))
+      : '';
+  });
+
+  protected readonly monthLabel = computed(() =>
+    new Intl.DateTimeFormat(this.locale(), {
+      month: 'long',
+      year: 'numeric',
+      timeZone: PRAYER_TIMEZONE,
+    }).format(new Date(`${this.prayer.londonMonth()}-01T12:00:00Z`)),
+  );
+
+  protected readonly weekday = computed(
+    () =>
+      new Intl.DateTimeFormat(this.locale(), {
+        weekday: 'short',
+        timeZone: PRAYER_TIMEZONE,
+      }),
+  );
 
   protected readonly footnote = computed(() =>
-    this.i18n.t('namaz.footnote').replace('{town}', this.prayer.placeTown() || this.i18n.t('namaz.titleAccent')),
+    this.i18n
+      .t('namaz.footnote')
+      .replace('{town}', this.prayer.placeTown() || this.i18n.t('namaz.titleAccent')),
   );
 
   /** Points at the centre whose times are on screen. */
@@ -29,7 +64,13 @@ export class PrayerTimes implements OnInit, OnDestroy {
     const id = this.prayer.placeCampusId();
     const town = this.prayer.placeTown();
     return id && town
-      ? [{ path: centrePath(id), label: `${town} community`, hint: 'Address, services and schedules' }]
+      ? [
+          {
+            path: centrePath(id),
+            label: `${town} community`,
+            hint: 'Address, services and schedules',
+          },
+        ]
       : [];
   });
 
@@ -66,8 +107,14 @@ export class PrayerTimes implements OnInit, OnDestroy {
     void this.prayer.load();
   }
 
-  ngOnDestroy(): void {
-    this.prayer.stopClock();
+  protected jumpToToday(table: HTMLElement): void {
+    const cell = table.querySelector<HTMLElement>('tr[aria-current="date"] th');
+    cell?.focus({ preventScroll: true });
+    cell?.scrollIntoView({ block: 'center', inline: 'nearest' });
+  }
+
+  protected prayerName(name: PrayerName): string {
+    return this.i18n.t(`namaz.${name}`);
   }
 
   protected placeButtonLabel(campus: Campus): string {

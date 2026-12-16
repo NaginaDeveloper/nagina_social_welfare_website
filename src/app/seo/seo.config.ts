@@ -309,7 +309,7 @@ export const GUIDANCE_SEO: PageSeo = {
 export const NAMAZ_SEO: PageSeo = {
   title: 'Prayer Times in Peterborough Today | Salah & Namaz',
   description:
-    'Check today’s Fajr, Dhuhr, Asr, Maghrib and Isha times in Peterborough, UK. See prayer start and end times or switch to Partington, Manchester.',
+    'See today’s prayer times and the monthly timetable for Peterborough or Partington, Manchester, including Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha.',
   path: '/namaz/',
   keywords: 'prayer times Peterborough, prayer times Manchester, Salah times Partington, salah timetable UK, Qibla compass',
   type: 'website',

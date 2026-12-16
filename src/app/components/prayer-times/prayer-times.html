@@ -49,27 +49,26 @@
         ·
         <span class="font-semibold text-forest">{{ i18n.t('namaz.methodLabel') }}:</span>
         {{ i18n.t('namaz.methodValue') }}
-        @if (lastChecked) {
-          ·
-          <span class="font-semibold text-forest">{{ i18n.t('namaz.checkedLabel') }}:</span>
-          {{ lastChecked }}
-        }
       </p>
+      <button type="button" class="mt-2 min-h-11 font-semibold text-forest underline underline-offset-4"
+        (click)="timetable.focus({ preventScroll: true }); timetable.scrollIntoView()">
+        {{ i18n.t('namaz.monthlyLink') }} <span aria-hidden="true">↓</span>
+      </button>
     </div>
 
-    @if (prayer.loading() && !prayer.today()) {
+    @if (!prayer.loaded() || prayer.loading()) {
       <div class="mx-auto mt-10 max-w-xl rounded-[1.5rem] border border-mist bg-white/90 px-6 py-12 text-center shadow-soft sm:mt-14 sm:rounded-[1.75rem] sm:px-8 sm:py-16">
         <p class="text-sm font-medium text-slate-warm">{{ i18n.t('namaz.loading') }}</p>
       </div>
     } @else if (prayer.error() && !prayer.today()) {
       <div class="mx-auto mt-10 max-w-xl rounded-[1.5rem] border border-mist bg-white/90 px-6 py-12 text-center shadow-soft sm:mt-14 sm:rounded-[1.75rem] sm:px-8 sm:py-16">
-        <p class="text-sm font-medium text-forest">{{ prayer.error() }}</p>
+        <p class="text-sm font-medium text-forest">{{ i18n.t('namaz.unavailable') }}</p>
         <button
           type="button"
           class="mt-5 inline-flex min-h-11 items-center rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-emerald"
           (click)="prayer.load()"
         >
-          Try again
+          {{ i18n.t('namaz.tryAgain') }}
         </button>
       </div>
     } @else if (prayer.today(); as day) {
@@ -77,10 +76,8 @@
         <!-- Date + live status -->
         <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            @if (prayer.dateInfo(); as date) {
-              <p class="text-sm font-medium text-forest">{{ date.gregorian }}</p>
-              <p class="mt-1 font-arabic text-base text-slate-warm">{{ date.hijri }}</p>
-            }
+            <time class="text-sm font-medium text-forest" [attr.datetime]="prayer.todayKey()">{{ todayLabel() }}</time>
+            <p class="mt-1 font-arabic text-base text-slate-warm">{{ day.date.hijri }}</p>
           </div>
 
           <div
@@ -91,7 +88,7 @@
               <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600">
                 {{ i18n.t('namaz.now') }}
               </p>
-              <p class="mt-0.5 font-display text-2xl font-bold text-forest">{{ current }}</p>
+              <p class="mt-0.5 font-display text-2xl font-bold text-forest">{{ prayerName(current) }}</p>
             } @else {
               <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-warm">
                 {{ i18n.t('namaz.between') }}
@@ -101,8 +98,8 @@
             @if (prayer.nextPrayer(); as next) {
               <p class="mt-1.5 text-sm text-slate-warm">
                 {{ i18n.t('namaz.next') }}:
-                <span class="font-semibold text-gold-600">{{ next.name }}</span>
-                in {{ prayer.countdown() }}
+                <span class="font-semibold text-gold-600">{{ prayerName(next.name) }}</span>
+                {{ i18n.t('namaz.countdown').replace('{time}', prayer.countdown()) }}
                 @if (next.isTomorrow) {
                   <span class="text-slate-warm/80">({{ i18n.t('namaz.tomorrow') }})</span>
                 }
@@ -115,9 +112,9 @@
           <!-- Today timetable -->
           <div class="overflow-hidden rounded-[1.5rem] border border-mist bg-white shadow-soft sm:rounded-[1.75rem]">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-mist px-4 py-4 sm:px-7">
-              <h3 class="font-display text-xl font-bold text-forest sm:text-2xl">
+              <h2 class="font-display text-xl font-bold text-forest sm:text-2xl">
                 {{ i18n.t('namaz.todayTitle') }}
-              </h3>
+              </h2>
               <p class="text-xs font-medium text-slate-warm">
                 {{ i18n.t('namaz.sunrise') }} {{ prayer.sunrise() }}
               </p>
@@ -134,7 +131,7 @@
                   }"
                 >
                   <div class="flex items-center justify-between gap-3">
-                    <p class="font-display text-lg font-bold text-forest">{{ slot.name }}</p>
+                    <p class="font-display text-lg font-bold text-forest">{{ prayerName(slot.name) }}</p>
                     @if (isCurrent(slot.name)) {
                       <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-emerald-600">
                         {{ i18n.t('namaz.now') }}
@@ -187,7 +184,7 @@
                       }"
                     >
                       <th scope="row" class="px-5 py-4 font-display text-lg font-bold text-forest sm:px-7 sm:text-xl">
-                        {{ slot.name }}
+                        {{ prayerName(slot.name) }}
                       </th>
                       <td class="px-5 py-4 font-mono text-base tabular-nums text-ink sm:px-7">
                         {{ slot.begins }}
@@ -224,6 +221,66 @@
         </p>
       </div>
     }
+
+    <section #timetable tabindex="-1" class="mt-10 scroll-mt-28 rounded-[1.5rem] border border-mist bg-white p-4 shadow-soft sm:p-7"
+      aria-labelledby="monthly-prayer-times" [attr.dir]="i18n.isUr() ? 'rtl' : null">
+      <h2 id="monthly-prayer-times" class="font-display text-2xl font-bold text-forest">
+        {{ i18n.t('namaz.monthlyTitle') }}
+      </h2>
+      <p class="mt-2 text-sm text-slate-warm">{{ i18n.t('namaz.monthlyNote') }}</p>
+      @if (monthlyTimings.hasValue()) {
+        <p class="mt-2 text-xs text-slate-warm sm:hidden">{{ i18n.t('namaz.swipe') }}</p>
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4 rounded-t-xl bg-forest px-3 py-1 text-sm text-cream sm:px-4 sm:text-base">
+          <p id="timetable-month" class="py-2 font-semibold">{{ prayer.placeTown() }} · {{ monthLabel() }}</p>
+          @if (prayer.todayKey()) {
+            <button type="button" class="min-h-11 text-sm font-semibold underline underline-offset-4" (click)="jumpToToday(timetable)">
+              {{ i18n.t('namaz.jumpToToday') }}
+            </button>
+          }
+        </div>
+        <div class="max-h-[65vh] overflow-auto rounded-b-xl border border-mist" tabindex="0" role="region" aria-labelledby="timetable-month">
+          <table class="w-full min-w-[28rem] text-sm sm:text-base" aria-labelledby="timetable-month">
+            <thead class="sticky top-0 z-10 bg-sand text-forest">
+              <tr>
+                <th scope="col" class="sticky start-0 bg-sand p-2 text-start sm:px-4">{{ i18n.t('namaz.monthlyDate') }}</th>
+                <th scope="col" class="p-2">{{ prayerName('Fajr') }}</th>
+                <th scope="col" class="p-2">{{ i18n.t('namaz.sunrise') }}</th>
+                <th scope="col" class="p-2">{{ prayerName('Dhuhr') }}</th>
+                <th scope="col" class="p-2">{{ prayerName('Asr') }}</th>
+                <th scope="col" class="p-2">{{ prayerName('Maghrib') }}</th>
+                <th scope="col" class="p-2">{{ prayerName('Isha') }}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-mist">
+              @for (row of monthlyTimings.value(); track row.date) {
+                @let today = row.date === prayer.todayKey();
+                <tr class="text-forest" [class.bg-emerald/10]="today" [class.font-bold]="today"
+                  [attr.aria-current]="today ? 'date' : null">
+                  <th scope="row" [attr.tabindex]="today ? -1 : null" class="sticky start-0 whitespace-nowrap p-2 text-start sm:px-4"
+                    [class.bg-forest]="today" [class.text-cream]="today" [class.bg-white]="!today">
+                    <time [attr.datetime]="row.date">
+                      {{ row.day }} {{ today ? i18n.t('namaz.today') : weekday().format(row.timestamp) }}
+                    </time>
+                  </th>
+                  @for (time of row.times; track $index) {
+                    <td class="p-2 text-center tabular-nums" dir="ltr">{{ time }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="mt-3 text-sm text-slate-warm" role="status">
+          {{ i18n.t(monthlyTimings.isLoading() ? 'namaz.monthlyLoading' : 'namaz.monthlyUnavailable') }}
+        </p>
+        @if (monthlyTimings.error()) {
+          <button type="button" class="mt-2 min-h-11 font-semibold text-forest underline" (click)="monthlyTimings.reload()">
+            {{ i18n.t('namaz.tryAgain') }}
+          </button>
+        }
+      }
+    </section>
 
     <app-content-review-note pageId="namaz" />
     <app-related-pages
