@@ -500,11 +500,11 @@ export const IMPACT_SEO: PageSeo = {
 };
 
 export const DONATE_SEO: PageSeo = {
-  title: 'Donate Zakat UK | Nagina Social Welfare',
+  title: 'Donate Zakat & Pay Sadaqah Online | Nagina Social Welfare UK',
   description:
-    'Donate Zakat, Sadaqah, Lillah and Fitrana with Nagina Social Welfare (UK). Support charitable work and help make a positive difference in people\'s lives.',
+    'Give Zakat, Sadaqah, Lillah or Fitrana to Nagina Social Welfare UK. Choose Peterborough or Manchester and donate by card, PayPal, PayIt or bank transfer.',
   path: '/donate/',
-  keywords: 'Donate Nagina Social Welfare, Zakat, SumUp donation UK, Islamic charity Peterborough, Islamic charity Manchester',
+  keywords: 'donate Zakat UK, pay Sadaqah online, Lillah donation, Fitrana donation UK, Islamic charity Peterborough, Islamic charity Manchester, Nagina Social Welfare UK',
   type: 'website',
   breadcrumb: 'Donate',
   changefreq: 'monthly',

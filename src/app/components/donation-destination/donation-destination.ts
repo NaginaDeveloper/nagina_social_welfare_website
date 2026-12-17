@@ -11,9 +11,9 @@ import { CampusService } from '../../services/campus.service';
 @Component({
   selector: 'app-donation-destination',
   template: `
-    <fieldset [attr.dir]="i18n.isUr() ? 'rtl' : null" data-testid="donation-destination">
+    <fieldset class="min-w-0" [attr.dir]="i18n.isUr() ? 'rtl' : null" data-testid="donation-destination">
       <legend class="sr-only">{{ i18n.t('donate.destination') }}</legend>
-      <div class="grid gap-2 sm:grid-cols-2" role="radiogroup" [attr.aria-label]="i18n.t('donate.destination')">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" [attr.aria-label]="i18n.t('donate.destination')">
         @for (campus of campusService.campuses(); track campus.id) {
           <button
             type="button"
@@ -101,6 +101,6 @@ export class DonationDestination implements OnInit {
   }
 
   protected hintClass(active: boolean): string {
-    return `block truncate text-xs ${active ? 'text-cream/75' : 'text-slate-warm'}`;
+    return `block text-xs ${active ? 'text-cream/75' : 'text-slate-warm'}`;
   }
 }

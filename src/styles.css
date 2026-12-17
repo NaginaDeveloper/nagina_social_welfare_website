@@ -295,6 +295,14 @@
   @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-bold text-gold-300;
 }
 
+/* Keep donation controls clear on narrow screens. WhatsApp is in the page and
+   the mobile menu can still open the assistant panel. */
+@media screen and (width < 60rem) {
+  main:has(app-donate-page) ~ [aria-label='Quick contact']:not(:has(app-assistant section)) {
+    display: none;
+  }
+}
+
 /* Printing a page (e.g. a published fatwa): keep the content, drop the site chrome. */
 @media print {
   app-header,

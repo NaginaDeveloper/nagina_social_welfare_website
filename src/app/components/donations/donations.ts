@@ -45,12 +45,48 @@ export class Donations implements OnInit {
   );
 
   protected readonly related: readonly RelatedPageLink[] = [
-    { path: '/zakat', label: 'Zakat Calculator', hint: 'Estimate before you give' },
-    { path: '/zakat/what-is-zakat', label: 'What Is Zakat?', hint: 'UK guide' },
-    { path: '/work', label: 'Our Work', hint: 'Education and welfare' },
-    { path: '/impact', label: 'Impact', hint: 'Approved evidence' },
-    { path: '/privacy', label: 'Privacy', hint: 'How donations are handled' },
-    { path: '/contact', label: 'Contact', hint: 'Ask before you give' },
+    {
+      path: '/zakat/what-is-zakat',
+      label: 'What is Zakat?',
+      labelUr: 'زکوٰۃ کیا ہے؟',
+      hint: 'Who can receive Zakat',
+      hintUr: 'زکوٰۃ کے مستحق افراد',
+    },
+    {
+      path: '/zakat/rules',
+      label: 'UK Zakat rules',
+      labelUr: 'زکوٰۃ کے مسائل',
+      hint: 'Nisab, assets and debts',
+      hintUr: 'نصاب، اثاثے اور قرض',
+    },
+    {
+      path: '/work',
+      label: 'Our work',
+      labelUr: 'ہمارا کام',
+      hint: 'Education and welfare',
+      hintUr: 'تعلیم اور فلاحی خدمات',
+    },
+    {
+      path: '/impact',
+      label: 'Impact',
+      labelUr: 'ہمارے کام کے نتائج',
+      hint: 'Programme updates',
+      hintUr: 'منصوبوں کی پیش رفت',
+    },
+    {
+      path: '/privacy',
+      label: 'Privacy',
+      labelUr: 'رازداری',
+      hint: 'How we handle your details',
+      hintUr: 'آپ کی معلومات کا استعمال',
+    },
+    {
+      path: '/contact',
+      label: 'Contact',
+      labelUr: 'رابطہ',
+      hint: 'Ask before you give',
+      hintUr: 'عطیہ دینے سے پہلے سوال پوچھیں',
+    },
   ];
 
   protected readonly copiedKey = signal<string | null>(null);
@@ -82,7 +118,7 @@ export class Donations implements OnInit {
     },
     {
       id: 'fitrana',
-      titleKey: 'donate.fitrana',
+      titleKey: 'donate.fitranaShort',
       hintKey: 'donate.fitranaHint',
       reference: 'FITRANA',
     },
