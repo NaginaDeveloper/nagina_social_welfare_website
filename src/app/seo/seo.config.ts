@@ -17,6 +17,8 @@ export interface PageSeo {
   readonly robots?: string;
   /** Short label for breadcrumb schema (defaults to title before "|"). */
   readonly breadcrumb?: string;
+  /** Centre featured on a local giving page, as listed in campuses.json. */
+  readonly locationCampusId?: string;
   /** Sitemap changefreq when indexed. */
   readonly changefreq?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   /** Sitemap priority 0–1 when indexed. */
@@ -792,8 +794,9 @@ export const TERMS_SEO: PageSeo = {
 export const LOCATION_PETERBOROUGH_SEO: PageSeo = {
   title: 'Islamic Charity Peterborough | Donate Zakat & Sadaqah',
   description:
-    'Donate to Nagina Social Welfare, a registered Islamic charity in Peterborough. Give Zakat, Sadaqah, Lillah or Fitrana to help education and people in need.',
+    'Give Zakat or Sadaqah to Nagina Social Welfare UK in Peterborough. Find Markaz Deen-e-Islam on Burmer Road, PE1 3HT, and see how to support local families.',
   path: '/locations/peterborough/',
+  locationCampusId: 'peterborough',
   keywords:
     'Islamic charity Peterborough, Nagina Social Welfare Peterborough, donate Zakat Peterborough, Sadaqah donation Peterborough, Muslim charity Peterborough, Islamic education Peterborough, Quran classes Peterborough, charity donations Peterborough, community welfare Peterborough',
   type: 'website',
@@ -805,8 +808,9 @@ export const LOCATION_PETERBOROUGH_SEO: PageSeo = {
 export const LOCATION_MANCHESTER_SEO: PageSeo = {
   title: 'Islamic Charity Manchester | Donate Zakat & Sadaqah',
   description:
-    'Donate to Nagina Social Welfare, a registered Islamic charity in Manchester. Give Zakat, Sadaqah, Lillah or Fitrana to help education and people in need.',
+    'Find Nagina Social Welfare UK at Partington Community Centre, Manchester M31 4FL. Give Sadaqah for Quran classes or donate Zakat for people in need.',
   path: '/locations/manchester/',
+  locationCampusId: 'manchester',
   keywords:
     'Islamic charity Manchester, Nagina Social Welfare Manchester, Quran academy Manchester, Quran classes Partington, donate Zakat Manchester, Sadaqah donation Manchester, Muslim charity Manchester, Islamic education Manchester, charity donations Manchester',
   type: 'website',

@@ -152,6 +152,7 @@
                                 } @else {
                                   <a
                                     [routerLink]="item.path"
+                                    [queryParams]="item.path === '/donate' ? localDonation() : null"
                                     role="menuitem"
                                     class="group/item flex items-start gap-3 rounded-xl px-2 py-2 transition-colors"
                                     [class.bg-gold/10]="isLinkActive(item)"
@@ -180,6 +181,7 @@
                     @if (group.featured; as featured) {
                       <a
                         [routerLink]="featured.path"
+                        [queryParams]="featured.path === '/donate' ? localDonation() : null"
                         role="menuitem"
                         class="group/feat relative m-3 hidden flex-col justify-end overflow-hidden rounded-2xl bg-gradient-to-br from-forest via-emerald to-forest-800 p-5 text-cream lg:flex"
                         (click)="onNavClick()"
@@ -252,7 +254,7 @@
         </a>
       }
 
-      <a routerLink="/donate" class="btn btn-sm btn-primary" (click)="onNavClick()">
+      <a routerLink="/donate" [queryParams]="localDonation()" class="btn btn-sm btn-primary" (click)="onNavClick()">
         <svg class="hidden h-3.5 w-3.5 4xl:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 0 1 6.364 0L12 7.636l1.318-1.318a4.5 4.5 0 1 1 6.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 0 1 0-6.364Z" />
         </svg>
@@ -292,7 +294,7 @@
 
     <!-- Tablet / mobile: Donate + menu. Everything else lives in the panel. -->
     <div class="flex shrink-0 items-center gap-2 xl:hidden">
-      <a routerLink="/donate" class="btn btn-sm btn-primary" aria-label="Donate Now" (click)="onNavClick()">
+      <a routerLink="/donate" [queryParams]="localDonation()" class="btn btn-sm btn-primary" aria-label="Donate Now" (click)="onNavClick()">
         <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 0 1 6.364 0L12 7.636l1.318-1.318a4.5 4.5 0 1 1 6.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 0 1 0-6.364Z" />
         </svg>
@@ -420,6 +422,7 @@
                         } @else {
                           <a
                             [routerLink]="item.path"
+                            [queryParams]="item.path === '/donate' ? localDonation() : null"
                             (click)="onNavClick()"
                             class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
                             [class.bg-white/10]="isLinkActive(item)"

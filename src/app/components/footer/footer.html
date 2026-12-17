@@ -24,7 +24,7 @@
         </div>
       </div>
       <div class="flex flex-wrap gap-3 lg:shrink-0">
-        <a routerLink="/donate" class="btn btn-primary">
+        <a routerLink="/donate" [queryParams]="localDonation()" class="btn btn-primary">
           {{ i18n.t('footer.donate') }}
         </a>
         <a [href]="whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
@@ -54,7 +54,8 @@
                     {{ linkLabel(item) }}
                   </a>
                 } @else {
-                  <a [routerLink]="item.path" class="text-sm text-cream/70 transition-colors hover:text-gold-300">
+                  <a [routerLink]="item.path" [queryParams]="item.path === '/donate' ? localDonation() : null"
+                     class="text-sm text-cream/70 transition-colors hover:text-gold-300">
                     {{ linkLabel(item) }}
                   </a>
                 }

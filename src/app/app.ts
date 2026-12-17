@@ -21,6 +21,7 @@ export class App implements OnInit {
 
   /** Soft site-wide invite — skipped on donate flow and privacy. */
   protected readonly showDonateInvite = signal(true);
+  protected readonly localDonation = signal<{ campus: string } | null>(null);
   protected readonly showFloatingAssistant = signal(true);
   protected readonly showFloatingWhatsapp = signal(true);
 
@@ -61,10 +62,15 @@ export class App implements OnInit {
 
   private syncDonateInvite(url: string): void {
     const path = withoutUrduPrefix(url).split('?')[0].split('#')[0] || '/';
+    // Only the local giving routes set locationId. Clear it on navigation away.
+    const campus = this.router.routerState.snapshot.root.firstChild?.data['locationId'];
+    this.localDonation.set(campus ? { campus } : null);
     const hide =
       path === '/donate' ||
       path === '/assistant' ||
       path.startsWith('/donate/') ||
+      // These pages already invite donations with the local centre selected.
+      !!campus ||
       path === '/privacy' ||
       path === '/safeguarding' ||
       path === '/apply' ||

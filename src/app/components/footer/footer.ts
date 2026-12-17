@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { FOOTER_COLUMNS, type NavLink } from '../../config/navigation.config';
 import { RouterLink } from '@angular/router';
 import { ORGANIZATION, whatsappHref } from '../../config/organization.config';
@@ -15,6 +15,7 @@ import { VisitorStats } from '../visitor-stats/visitor-stats';
   templateUrl: './footer.html',
 })
 export class Footer implements OnInit {
+  readonly localDonation = input<{ campus: string } | null>(null);
   protected readonly org = ORGANIZATION;
   protected readonly i18n = inject(LanguageService);
   protected readonly campusService = inject(CampusService);

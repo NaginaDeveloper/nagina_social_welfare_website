@@ -53,6 +53,25 @@ describe('App', () => {
     expect(compiled.querySelector('#safeguarding')).toBeNull();
   });
 
+  it('carries the local centre through navigation donation links only on the location pages', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const root = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+
+    for (const campus of ['manchester', 'peterborough', null]) {
+      await router.navigateByUrl(campus ? '/locations/' + campus : '/work');
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const links = root.querySelectorAll<HTMLAnchorElement>('app-header a[href^="/donate"], app-footer a[href^="/donate"]');
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(new URL(link.href).searchParams.get('campus')).toBe(campus);
+      }
+      expect(!!root.querySelector('app-donate-invite')).toBe(!campus);
+    }
+  });
+
   it('should navigate to dedicated content routes', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);

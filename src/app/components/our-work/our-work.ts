@@ -36,6 +36,8 @@ export class OurWork {
     { path: '/peterborough', label: 'Peterborough', hint: 'Markaz Deen-e-Islam centre' },
     { path: '/manchester', label: 'Manchester', hint: 'Quran Academy centre' },
     { path: '/donate', label: 'Donate', hint: 'Zakat, Sadaqah and Lillah' },
+    { path: '/locations/peterborough', label: 'Donate in Peterborough', hint: 'Support the work at Markaz Deen-e-Islam' },
+    { path: '/locations/manchester', label: 'Donate in Manchester', hint: 'Support Quran Academy in Partington' },
     { path: '/impact', label: 'Impact Update', hint: 'Approved programme evidence' },
     { path: '/contact', label: 'Contact', hint: 'Ask for help or volunteer' },
     { path: '/safeguarding', label: 'Safeguarding', hint: 'How we keep people safe' },

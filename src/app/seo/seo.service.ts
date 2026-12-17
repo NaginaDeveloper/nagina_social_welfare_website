@@ -247,6 +247,9 @@ export class SeoService {
       inLanguage: 'en-GB',
     };
 
+    const localCentre = seo.locationCampusId
+      ? madrasas.find((centre) => centre['@id'] === `${SITE_ORIGIN}/#madrasa-${seo.locationCampusId}`)
+      : undefined;
     const webpage = {
       '@type': 'WebPage',
       '@id': `${url}#webpage`,
@@ -255,6 +258,7 @@ export class SeoService {
       description: seo.description,
       isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
       about: { '@id': `${SITE_ORIGIN}/#organization` },
+      ...(localCentre && { mentions: { '@id': localCentre['@id'] } }),
       inLanguage,
     };
 

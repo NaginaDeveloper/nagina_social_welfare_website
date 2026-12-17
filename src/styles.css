@@ -295,10 +295,10 @@
   @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest font-display text-sm font-bold text-gold-300;
 }
 
-/* Keep donation controls clear on narrow screens. WhatsApp is in the page and
-   the mobile menu can still open the assistant panel. */
+/* Keep donation links and local contact details clear on narrow screens.
+   The mobile menu can still open the assistant panel. */
 @media screen and (width < 60rem) {
-  main:has(app-donate-page) ~ [aria-label='Quick contact']:not(:has(app-assistant section)) {
+  main:has(app-donate-page, app-location-page) ~ [aria-label='Quick contact']:not(:has(app-assistant section)) {
     display: none;
   }
 }

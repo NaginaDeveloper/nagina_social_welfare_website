@@ -6,6 +6,7 @@ import {
   computed,
   effect,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -30,6 +31,7 @@ import { Icon } from '../ui/icon';
   templateUrl: './header.html',
 })
 export class Header implements OnInit {
+  readonly localDonation = input<{ campus: string } | null>(null);
   protected readonly org = ORGANIZATION;
   protected readonly i18n = inject(LanguageService);
   protected readonly memberAuth = inject(MemberAuthService);

@@ -13,12 +13,17 @@ describe('location donation pages', () => {
     expect(locationPage('nowhere')).toBeNull();
   });
 
-  it('uses the SEO titles, descriptions and paths from the ticket', () => {
+  it('keeps the approved titles and paths and identifies each local centre in search', () => {
     expect(LOCATION_PETERBOROUGH_SEO.title).toBe('Islamic Charity Peterborough | Donate Zakat & Sadaqah');
     expect(LOCATION_MANCHESTER_SEO.title).toBe('Islamic Charity Manchester | Donate Zakat & Sadaqah');
     expect(LOCATION_PETERBOROUGH_SEO.path).toBe('/locations/peterborough/');
     expect(LOCATION_MANCHESTER_SEO.path).toBe('/locations/manchester/');
+    expect(LOCATION_PETERBOROUGH_SEO.description).toContain('Markaz Deen-e-Islam');
+    expect(LOCATION_MANCHESTER_SEO.description).toContain('Partington Community Centre');
     for (const seo of [LOCATION_PETERBOROUGH_SEO, LOCATION_MANCHESTER_SEO]) {
+      const page = locationPage(seo.locationCampusId!);
+      expect(seo.path).toBe(`${page?.path}/`);
+      expect(seo.description).toContain(page!.town);
       expect(seo.description.length).toBeLessThanOrEqual(160);
       expect(PUBLIC_SEO_PAGES).toContain(seo);
     }
